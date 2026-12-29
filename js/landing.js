@@ -64,8 +64,9 @@ var APP_STORE = {
       .catch(function () { if (mine === turn) { font('en'); show('en', {}); } });
   }
   window.T = function (k, e) { return root.lang === 'ko' ? k : tr(e); };
-  sel.addEventListener('change', function () { try { localStorage.setItem('inkinno_lang', sel.value); } catch (e) {} go(sel.value); });
-  var stored; try { stored = localStorage.getItem('inkinno_lang'); } catch (e) {}
+  sel.addEventListener('change', function () { try { sessionStorage.setItem('inkinno_lang', sel.value); } catch (e) {} go(sel.value); });
+  // 처음엔 늘 기기 언어로 연다. 직접 고른 언어는 그 창을 닫을 때까지만 남는다
+  var stored; try { stored = sessionStorage.getItem('inkinno_lang'); } catch (e) {}
   var want = [new URLSearchParams(location.search).get('lang'), stored].concat(navigator.languages || [navigator.language]).map(find).filter(Boolean)[0] || 'en';
   if (want !== 'ko') show('en', {}); // 번역을 받는 동안 영어를 보여 준다
   go(want);
