@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- fonts: Yeon Sung:400, Gothic A1:500, Gothic A1:800 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Inkrail | Watercolor stories that end the way you ask">잉크레일 | 묻는 말에 따라 결말이 바뀌는 수채화 이야기</title>
+<link rel="canonical" href="https://inkinno.com/inkrail/">
+<meta property="og:title" content="잉크레일 | 묻는 말에 따라 결말이 바뀌는 수채화 이야기">
+<meta property="og:description" content="막차가 떠나기까지 3분. 무엇을 물을지에 따라 결말이 달라지는 수채화 단편 일곱 편.">
+<meta property="og:image" content="https://inkinno.com/assets/img/inkrail.jpg">
+<meta name="description" data-en-content="Three minutes until the last train leaves. Seven watercolor shorts whose endings change with what you ask." content="막차가 떠나기까지 3분. 무엇을 물을지에 따라 결말이 달라지는 수채화 단편 일곱 편.">
+<link rel="icon" href="img/icon.webp">
+<link rel="stylesheet" href="fonts/base.css">
+<link rel="stylesheet" href="mask.css">
+<style>
+:root{--ink:#17123a;--sun:#ffcb1f;--white:#fffdf4;--tile:#0c6a63;--grout:#2a8a80;--seat:#1c3fa6;--forty:#9c3307;--demon:#5a2a8c;--salt:#07624a;--letter:#a51d26;--wish:#a3246b;--pot:#165c2a;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--sun) var(--ink);background:var(--tile)}
+::selection{background:var(--sun);color:var(--ink)}
+body{font:500 1.06rem/1.7 'Gothic A1',sans-serif;color:var(--white);background:var(--tile);word-break:keep-all;overflow-x:clip}
+img{display:block;max-width:none}a{color:inherit;text-underline-offset:.25em}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font:400 1em/1.08 'Yeon Sung',sans-serif;text-wrap:balance}
+:focus-visible{outline:4px solid var(--white);outline-offset:3px;box-shadow:0 0 0 9px var(--ink)}
+.wall{background-color:var(--tile);background-image:linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);background-size:72px 72px}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(10px,2vw,30px);height:64px;padding:0 clamp(14px,3vw,44px);background:var(--ink)}
+nav .name{font:400 1.75rem/1 'Yeon Sung';color:var(--sun);text-decoration:none;margin-inline-end:auto}
+nav>a:not(.get):not(.name){text-decoration:none;padding:10px 2px}nav>a:not(.get):not(.name):hover{text-decoration:underline}
+.lang{font:inherit;font-size:1rem;color:var(--white);background:var(--ink);border:2px solid #6f689c;border-radius:6px;height:44px;padding:0 6px;max-width:11.5em;cursor:pointer}
+.get{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;font-weight:800;font-size:1.18rem;line-height:1.2;color:var(--ink);background:var(--white);padding:17px 26px 17px 18px;border-radius:6px;transition:background .25s,translate .4s var(--out)}
+.get:hover{background:#fff;translate:0 -3px}.get svg{width:30px;height:30px}
+nav .get{padding:9px 15px 9px 10px;font-size:1rem;background:var(--sun)}nav .get svg{width:22px;height:22px}
+/* 간판 */
+.board{position:relative;overflow:hidden;isolation:isolate;background:var(--c);border:9px solid #d9d4c6;outline:3px solid var(--ink);box-shadow:0 14px 26px #04201f73}
+.board:after{content:"";position:absolute;inset:-6px;z-index:6;pointer-events:none;background:radial-gradient(circle,#6e6a60 2.4px,transparent 3px) 0 0/54px 54px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:6px}
+.b-seat{--c:var(--seat)}.b-forty{--c:var(--forty)}.b-demon{--c:var(--demon)}.b-salt{--c:var(--salt)}.b-letter{--c:var(--letter)}.b-wish{--c:var(--wish)}.b-pot{--c:var(--pot)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;mix-blend-mode:luminosity;opacity:.36;z-index:-2}
+.who{position:absolute;width:auto;z-index:1;transform:translateX(-50%) scaleX(var(--f,1));transition:translate .9s var(--out)}
+.cap{position:absolute;inset:0;z-index:2;padding:clamp(18px,2.4vw,38px);display:flex;flex-direction:column;pointer-events:none}
+.cap h3{color:var(--sun);font-size:clamp(2.5rem,4.7vw,4.7rem);rotate:-2.5deg;transform-origin:0 0}
+.cap p{font-weight:800;font-size:1.08rem;line-height:1.55;width:fit-content}.cap h3+p{margin-top:auto}
+.cap p{background:var(--c);padding:3px 10px}.cap .len{font-weight:500;padding-top:0}
+/* 첫 화면 */
+.open{min-height:calc(100svh - 64px);display:grid;grid-template-rows:1fr auto}
+.b-salt .bg,.b-wish .bg{opacity:.26}
+.marquee{margin:clamp(12px,2vw,26px) clamp(12px,3vw,44px) 0;min-height:430px}
+.scene{isolation:isolate;position:absolute;inset:0;overflow:hidden;background:var(--seat)}
+.scene .bg{z-index:0;opacity:.62}.scene .who{z-index:1}
+.scene.paint{-webkit-mask:linear-gradient(105deg,#000 40%,#0008 47%,transparent 55%) 100% 0/260% 100%;mask:linear-gradient(105deg,#000 40%,#0008 47%,transparent 55%) 100% 0/260% 100%;animation:paint 1.15s var(--out) forwards}
+@keyframes paint{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.marquee .txt{position:absolute;z-index:4;left:clamp(18px,4vw,64px);top:clamp(18px,4.5vh,48px);bottom:clamp(18px,4vh,40px);width:min(54%,760px);display:flex;flex-direction:column}
+.marquee h1{font-size:clamp(3.4rem,8.6vw,8.4rem);line-height:.98;color:var(--sun);rotate:-3deg;transform-origin:0 50%}
+.said b:empty{display:none}
+.said{margin-top:auto;background:var(--ink);padding:14px 20px;width:fit-content;max-width:27em;font-size:clamp(1.02rem,1.35vw,1.22rem);line-height:1.6}
+.said b{color:var(--sun);margin-inline-end:.6em;font-weight:800}
+.booth{display:grid;grid-template-columns:1fr auto;gap:18px clamp(24px,5vw,80px);align-items:center;background:var(--sun);color:var(--ink);padding:20px clamp(18px,5vw,84px) 24px;margin-top:22px}
+.booth h2{font-size:clamp(1.6rem,2.4vw,2.2rem);margin-bottom:12px}
+.asks{display:flex;flex-wrap:wrap;gap:9px}
+.asks button{position:relative;font-weight:800;line-height:1.35;text-align:left;background:var(--white);border:2.5px solid var(--ink);border-radius:5px;padding:11px 16px;transition:background .2s,color .2s}
+.asks button:hover:not(:disabled){background:#fff1b8}.asks button.half{background:var(--ink);color:var(--white)}
+.asks button:disabled{cursor:default;background:transparent;border-style:dashed}
+.asks button.done:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;background:var(--ink);rotate:-3deg;border-radius:4px}
+.booth .side{text-align:center}.booth .side p{margin-top:8px;font-size:.98rem}
+/* 거리 */
+.street{padding:clamp(90px,14vh,150px) clamp(12px,3vw,44px) clamp(80px,12vh,130px)}
+.street>h2,.dark h2{font-size:clamp(2.6rem,6vw,5.6rem);max-width:13em}
+.street>p{margin:18px 0 44px;max-width:34em;font-size:1.15rem}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.2vw,32px)}
+.row .board{height:clamp(420px,38vw,600px)}
+.b-forty.board{grid-column:span 7}.b-demon.board{grid-column:span 5}.b-salt.board{grid-column:span 5}.b-letter.board{grid-column:span 7}.b-wish.board{grid-column:span 8}.b-pot.board{grid-column:span 4}
+@media(hover:hover){.row .board:hover .who{translate:0 -3.5%}}
+/* 결말 */
+.dark{background:var(--ink);padding:clamp(90px,14vh,150px) clamp(14px,4vw,64px)}
+.dark h2{color:var(--sun)}.dark .two{display:grid;grid-template-columns:1.3fr 1fr;gap:20px 60px;align-items:end;margin-bottom:46px}
+.wall38{list-style:none;padding:0;display:grid;grid-template-columns:repeat(19,1fr);gap:7px}
+.wall38 li{aspect-ratio:3/5;background:var(--c);overflow:hidden;position:relative}
+.wall38 img{position:absolute;left:0;right:0;margin:auto;top:14%;height:150%;width:auto;left:-50%;right:-50%;filter:brightness(0) opacity(.62)}
+.wall38 li img[src*=fox]{height:62%;top:36%}
+/* 앱 화면 */
+.inside{background:var(--seat);padding:clamp(90px,14vh,150px) clamp(16px,5vw,84px)}
+.inside .in{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(16px,2.4vw,40px);max-width:1360px;margin:auto;align-items:start}
+.inside h2{grid-column:1/8;font-size:clamp(2.6rem,6vw,5.6rem);color:var(--sun)}
+.inside img{width:100%;height:auto;border:9px solid #d9d4c6;outline:3px solid var(--ink)}
+.inside figure:nth-of-type(1){grid-column:1/5}.inside figure:nth-of-type(2){grid-column:5/9;margin-top:90px}.inside figure:nth-of-type(3){grid-column:9/13;margin-top:-150px}
+.inside figcaption{margin-top:16px;font-size:1.1rem}.inside figcaption b{font:400 1.75rem/1.2 'Yeon Sung';display:block;color:var(--sun);margin-bottom:4px}
+/* 무대 인사 */
+.bow{background:var(--sun);color:var(--ink);padding:clamp(90px,14vh,150px) 0 0;text-align:center;overflow:hidden}
+.bow h2{font-size:clamp(3rem,8vw,7.4rem)}.bow>p{margin:16px 20px 28px;font-size:1.2rem}.bow .get{background:var(--ink);color:var(--white)}.bow .get:hover{background:#2a2360}
+.bow small{display:block;margin-top:12px;font-size:1rem}
+.line{display:flex;justify-content:center;align-items:flex-end;margin-top:56px;border-bottom:14px solid var(--letter)}
+.line img{height:calc(var(--h)*min(23.5vw,470px));width:auto;margin:0 -.55vw;flex:none}
+footer{background:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:22px clamp(16px,4vw,64px)}footer a{padding:8px 0}
+@media(max-width:860px){
+ nav{gap:8px}nav>a:not(.get):not(.name){display:none}nav .name{font-size:1.45rem}.lang{max-width:7.4em;font-size:.94rem}nav .get{padding:9px 11px}
+ nav .get svg{display:none}.booth .side .get{white-space:normal}
+ .open{min-height:0}.marquee{height:min(56svh,480px);min-height:400px;margin:12px 12px 0}
+ .marquee .txt{left:16px;right:16px;top:18px;bottom:14px;width:auto;display:flex;flex-direction:column}.marquee h1{font-size:clamp(3.2rem,16vw,4.6rem);max-width:4.5em}
+ .said{margin-top:auto;padding:10px 14px;font-size:1rem}
+ .booth{grid-template-columns:1fr;padding:18px 16px 24px;margin-top:14px}.booth .side{order:-1}.booth .side .get{width:100%;justify-content:center;background:var(--ink);color:var(--white)}
+ .scene .who{margin-top:46px}.row .who{margin-top:58px;margin-left:-8%}.b-demon .who,.b-salt .who,.b-pot .who{margin-top:0}
+ .cap p br{display:none}.cap p{max-width:17em}
+ .asks button{padding:11px 12px;font-size:1rem}
+ .row{grid-template-columns:1fr}.row .board{grid-column:auto!important;height:460px}
+ .dark .two{grid-template-columns:1fr}.wall38{grid-template-columns:repeat(7,1fr)}
+ .inside h2{grid-column:1/-1}.inside figure:nth-of-type(n){grid-column:1/-1;margin:0;max-width:330px}.inside figure:nth-of-type(2){justify-self:end}
+ .line img{height:calc(var(--h)*62vw);margin:0 -1.6vw}
+}
+/* 다른 언어: 제목이 길어 간판 글씨를 줄인다 */
+:root:not(:lang(ko),:lang(en)) .marquee h1{font-size:clamp(2.7rem,6.4vw,6.4rem);line-height:1.06}
+:root:not(:lang(ko),:lang(en)) .cap h3{font-size:clamp(2rem,3.3vw,3.3rem);max-width:92%;line-height:1.12}
+:root:not(:lang(ko),:lang(en)) .cap p:not(.len){max-width:min(21em,64%)}
+@media(max-width:860px){:root:not(:lang(ko),:lang(en)) .cap p:not(.len){max-width:100%;font-size:1rem;line-height:1.45}}
+:lang(ja),:lang(zh){word-break:normal;line-break:strict}:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}:lang(th),:lang(hi){line-height:1.7}:lang(hi) :is(h1,h2,h3),:lang(th) :is(h1,h2,h3){line-height:1.3!important}
+/* 아랍어: 간판을 좌우로 뒤집고 글은 다시 바로 세운다 */
+[dir=rtl] .board,[dir=rtl] .cap,[dir=rtl] .marquee .txt{transform:scaleX(-1)}
+[dir=rtl] .cap h3{rotate:2.5deg;transform-origin:100% 0}[dir=rtl] .marquee h1{rotate:3deg;transform-origin:100% 50%}[dir=rtl] .line{direction:ltr}[dir=rtl] .asks button{text-align:right}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene.paint{animation:none;-webkit-mask:none;mask:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="잉크레일" data-en-label="Inkrail"><a class="name" href="#top" data-en="Inkrail">잉크레일</a><a href="#street" data-en="Stories">이야기</a><a href="#endings" data-en="Endings">결말</a><a href="#inside" data-en="Inside the app">앱 화면</a>
+<select id="lang" class="lang" aria-label="Language, 언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="es" lang="es">Español</option><option value="pt-BR" lang="pt-BR">Português (BR)</option><option value="id" lang="id">Bahasa Indonesia</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="tr" lang="tr">Türkçe</option><option value="vi" lang="vi">Tiếng Việt</option><option value="th" lang="th">ไทย</option><option value="hi" lang="hi">हिन्दी</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="fil" lang="fil">Filipino</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="pl" lang="pl">Polski</option><option value="nl" lang="nl">Nederlands</option><option value="ro" lang="ro">Română</option><option value="cs" lang="cs">Čeština</option><option value="hu" lang="hu">Magyar</option><option value="el" lang="el">Ελληνικά</option><option value="sv" lang="sv">Svenska</option><option value="da" lang="da">Dansk</option><option value="no" lang="no">Norsk</option><option value="fi" lang="fi">Suomi</option><option value="ar" lang="ar">العربية</option></select><a class="get" data-store="com.emojigamehub.app" href="https://play.google.com/store/apps/details?id=com.emojigamehub.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get the app">앱 받기</span></a></nav>
+<main>
+<section class="open wall" id="top">
+  <div class="board marquee b-seat"><div id="scenes"></div>
+    <div class="txt"><h1 data-en="The Empty Seat">빈자리 하나</h1><p class="said" aria-live="polite"><b id="by"></b><span id="says"></span></p></div></div>
+  <div class="booth"><div><h2 id="ask"></h2><div class="asks" id="asks"></div></div>
+    <div class="side"><a class="get" data-store="com.emojigamehub.app" href="https://play.google.com/store/apps/details?id=com.emojigamehub.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get it on Google Play">Google Play에서 받기</span></a><p data-en="Android. Free, with ads.">안드로이드용. 무료이며 광고가 있습니다.</p></div></div>
+</section>
+<section class="street wall" id="street"><h2 data-en="Six more boards down the street">그 옆으로 여섯 장이 더 걸려 있습니다</h2>
+  <p data-en="Every story is a watercolor short you can finish tonight. No next episode to wait for.">모두 오늘 밤 안에 끝나는 수채화 단편입니다. 다음 화를 기다릴 일이 없습니다.</p><div class="row"><article class="board b-forty"><img class="bg" src="img/bg-forty-years-outside.webp" alt="" loading="lazy"><img class="who" src="img/p-sunok-give.webp" alt="" width="330" height="951" loading="lazy" style="left:58%;height:150%;top:14%"><img class="who" src="img/p-mina-stand.webp" alt="" width="341" height="856" loading="lazy" style="left:84%;height:112%;top:32%;--f:-1"><div class="cap"><h3 data-en="Forty Years,<br>One Bowl">사십 년째 한 그릇</h3><p data-en="On a rainy night the daughter who left <br>comes home ten years old.">비 오는 밤, 집을 나간 딸이 <br>열 살의 모습으로 돌아옵니다.</p><p class="len" data-en="17 minutes, 5 endings">17분, 결말 5개</p></div></article><article class="board b-demon"><img class="bg" src="img/bg-rent-demon-alley.webp" alt="" loading="lazy"><img class="who" src="img/p-bel-crossed.webp" alt="" width="382" height="1104" loading="lazy" style="left:56%;height:180%;top:31%"><div class="cap"><h3 data-en="The Demon Lord<br>Pays Rent">월세 내는<br>마왕</h3><p data-en="He had no deposit, <br>so he pawned his soul.">보증금이 없어서 <br>영혼을 맡겼습니다.</p><p class="len" data-en="17 minutes, 5 endings">17분, 결말 5개</p></div></article><article class="board b-salt"><img class="bg" src="img/bg-salt-bread-bakery.webp" alt="" loading="lazy"><img class="who" src="img/p-sodam-shock.webp" alt="" width="430" height="919" loading="lazy" style="left:58%;height:170%;top:33%"><div class="cap"><h3 data-en="A Salt-Bread<br>Kind of Face">소금빵이<br>필요한 얼굴</h3><p data-en="One roll is missing. <br>Four people confess.">빵 한 개가 사라졌는데 <br>범인이 넷이나 나섰습니다.</p><p class="len" data-en="17 minutes, 6 endings">17분, 결말 6개</p></div></article><article class="board b-letter"><img class="bg" src="img/bg-last-letter-roofs.webp" alt="" loading="lazy"><img class="who" src="img/p-kai-run.webp" alt="" width="665" height="973" loading="lazy" style="left:68%;height:122%;top:14%"><div class="cap"><h3 data-en="The Letter He<br>Never Delivered">못 전한 편지 한 통</h3><p data-en="Ten years late, one letter. <br>The courier wrote it himself.">십 년째 전하지 못한 편지. <br>보낸 사람은 배달부 자신입니다.</p><p class="len" data-en="17 minutes, 6 endings">17분, 결말 6개</p></div></article><article class="board b-wish"><img class="bg" src="img/bg-third-wish-shop.webp" alt="" loading="lazy"><img class="who" src="img/p-mona-shrug.webp" alt="" width="612" height="964" loading="lazy" style="left:62%;height:158%;top:9%"><img class="who" src="img/p-jiu-crossed.webp" alt="" width="235" height="854" loading="lazy" style="left:87%;height:140%;top:27%;--f:-1"><div class="cap"><h3 data-en="The Third Wish<br>Is a Refund">세 번째 소원은<br>환불</h3><p data-en="A strange customer visits <br>a trainee witch’s wish shop.">견습 마녀의 소원 가게에 <br>이상한 손님이 옵니다.</p><p class="len" data-en="17 minutes, 5 endings">17분, 결말 5개</p></div></article><article class="board b-pot"><img class="bg" src="img/bg-fourth-pot-roof.webp" alt="" loading="lazy"><img class="who" src="img/p-leo-hips.webp" alt="" width="452" height="1070" loading="lazy" style="left:58%;height:180%;top:34%"><div class="cap"><h3 data-en="The Fourth<br>Pot">네 번째<br>화분</h3><p data-en="Overnight a vine reached the sky. <br>The old hero must climb again.">하룻밤 새 하늘까지 자란 덩굴. <br>영웅이 다시 올라가야 합니다.</p><p class="len" data-en="19 minutes, 6 endings">19분, 결말 6개</p></div></article></div></section>
+<section class="dark" id="endings"><div class="two"><h2 data-en="38 endings, not one painted yet">결말 서른여덟 장,<br>아직 그려지지 않았습니다</h2><p data-en="An ending gets its picture when you reach it. Ask something else next time and another shadow fills in.">결말에 닿으면 그 장면이 그림으로 채워집니다. 다음번에 다른 말을 고르면 또 다른 그림자가 채워집니다.</p></div><ul class="wall38" aria-hidden="true"><li class="b-seat"><img src="img/p-seol-stand.webp" alt="" loading="lazy" style=""></li><li class="b-seat"><img src="img/p-dogyeom-back.webp" alt="" loading="lazy" style=""></li><li class="b-seat"><img src="img/p-haru-wave.webp" alt="" loading="lazy" style=""></li><li class="b-seat"><img src="img/p-seol-sitsad.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-seat"><img src="img/p-dogyeom-shrug.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-forty"><img src="img/p-sunok-give.webp" alt="" loading="lazy" style=""></li><li class="b-forty"><img src="img/p-mina-stand.webp" alt="" loading="lazy" style=""></li><li class="b-forty"><img src="img/p-sunok-wave.webp" alt="" loading="lazy" style=""></li><li class="b-forty"><img src="img/p-sunok-give.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-forty"><img src="img/p-mina-stand.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-demon"><img src="img/p-bel-hips.webp" alt="" loading="lazy" style=""></li><li class="b-demon"><img src="img/p-kang-give.webp" alt="" loading="lazy" style=""></li><li class="b-demon"><img src="img/p-bel-crossed.webp" alt="" loading="lazy" style=""></li><li class="b-demon"><img src="img/p-kang-stand.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-demon"><img src="img/p-bel-point.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-salt"><img src="img/p-sodam-give.webp" alt="" loading="lazy" style=""></li><li class="b-salt"><img src="img/p-fox.webp" alt="" loading="lazy" style=""></li><li class="b-salt"><img src="img/p-sodam-shock.webp" alt="" loading="lazy" style=""></li><li class="b-salt"><img src="img/p-sodam-point.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-salt"><img src="img/p-kai-hide.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-salt"><img src="img/p-sodam-give.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-letter"><img src="img/p-kai-run.webp" alt="" loading="lazy" style=""></li><li class="b-letter"><img src="img/p-kai-give.webp" alt="" loading="lazy" style=""></li><li class="b-letter"><img src="img/p-haru-point.webp" alt="" loading="lazy" style=""></li><li class="b-letter"><img src="img/p-kai-hide.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-letter"><img src="img/p-kai-run.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-letter"><img src="img/p-kai-give.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-wish"><img src="img/p-mona-cheer.webp" alt="" loading="lazy" style=""></li><li class="b-wish"><img src="img/p-jiu-stand.webp" alt="" loading="lazy" style=""></li><li class="b-wish"><img src="img/p-mona-shrug.webp" alt="" loading="lazy" style=""></li><li class="b-wish"><img src="img/p-jiu-crossed.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-wish"><img src="img/p-mona-point.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-pot"><img src="img/p-leo-stand.webp" alt="" loading="lazy" style=""></li><li class="b-pot"><img src="img/p-cloud-stand.webp" alt="" loading="lazy" style=""></li><li class="b-pot"><img src="img/p-leo-hips.webp" alt="" loading="lazy" style=""></li><li class="b-pot"><img src="img/p-cloud-sit.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-pot"><img src="img/p-leo-point.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li><li class="b-pot"><img src="img/p-cloud-stand.webp" alt="" loading="lazy" style="transform:scaleX(-1)"></li></ul></section>
+<section class="inside" id="inside"><div class="in"><h2 data-en="Lights down, phone in hand">불을 끄고 누워서 읽어요</h2>
+ <figure><img src="img/s-scene_seol-ko.webp" data-shot="img/s-scene_seol-" width="720" height="1165" loading="lazy" alt="이야기 장면 화면" data-en-alt="Story scene screen"><figcaption><b data-en="They breathe and mumble">숨 쉬고 중얼거립니다</b><span data-en="Characters blink, change their look and murmur as they talk.">인물들은 눈을 깜빡이고, 표정을 바꾸고, 말할 때마다 웅얼거립니다.</span></figcaption></figure>
+ <figure><img src="img/s-list-ko.webp" data-shot="img/s-list-" width="720" height="1165" loading="lazy" alt="이야기 목록 화면" data-en-alt="Story list screen"><figcaption><b data-en="Fine without a connection">인터넷이 없어도</b><span data-en="Stories you have downloaded open offline.">받아 둔 이야기는 연결 없이도 열립니다.</span></figcaption></figure>
+ <figure><img src="img/s-warmup-ko.webp" data-shot="img/s-warmup-" width="720" height="1165" loading="lazy" alt="몸풀기 화면" data-en-alt="Warm-up screen"><figcaption><b data-en="Puzzles before the show">읽기 전에 몸풀기</b><span data-en="Nonogram, Tower of Hanoi, Make 24, Whodunit and more.">노노그램, 하노이 탑, 24 만들기, 범인 찾기가 있습니다.</span></figcaption></figure>
+</div></section>
+<section class="bow"><h2 data-en="They’re all waiting for you">모두 기다리고 있습니다</h2><p data-en="Seven stories are open now.">지금 일곱 편이 열려 있습니다.</p><a class="get" data-store="com.emojigamehub.app" href="https://play.google.com/store/apps/details?id=com.emojigamehub.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get it on Google Play">Google Play에서 받기</span></a><small data-en="Android. Free, with ads.">안드로이드용. 무료이며 광고가 있습니다.</small><div class="line" aria-hidden="true"><img src="img/p-stationmaster-stand.webp" alt="" loading="lazy" width="394" height="1084" style="--h:0.959"><img src="img/p-kang-stand.webp" alt="" loading="lazy" width="356" height="1020" style="--h:0.903"><img src="img/p-bel-hips.webp" alt="" loading="lazy" width="452" height="1103" style="--h:0.976"><img src="img/p-sunok-wave.webp" alt="" loading="lazy" width="357" height="945" style="--h:0.836"><img src="img/p-mina-stand.webp" alt="" loading="lazy" width="341" height="856" style="--h:0.758"><img src="img/p-seol-stand.webp" alt="" loading="lazy" width="319" height="922" style="--h:0.816"><img src="img/p-haru-cheer.webp" alt="" loading="lazy" width="455" height="975" style="--h:0.863"><img src="img/p-dogyeom-stand.webp" alt="" loading="lazy" width="390" height="1070" style="--h:0.947"><img src="img/p-kai-give.webp" alt="" loading="lazy" width="439" height="1077" style="--h:0.953"><img src="img/p-sodam-give.webp" alt="" loading="lazy" width="439" height="929" style="--h:0.822"><img src="img/p-mona-cheer.webp" alt="" loading="lazy" width="484" height="975" style="--h:0.863"><img src="img/p-jiu-stand.webp" alt="" loading="lazy" width="254" height="856" style="--h:0.758"><img src="img/p-leo-stand.webp" alt="" loading="lazy" width="418" height="1078" style="--h:0.954"><img src="img/p-cloud-stand.webp" alt="" loading="lazy" width="257" height="870" style="--h:0.770"></div></section>
+</main>
+<footer><span>© 2026 inkinno</span><a href="https://inkinno.com" data-en="inkinno home">inkinno 홈</a><a href="https://inkinno.com/privacy/inkrail" data-en="Privacy policy">개인정보처리방침</a><a href="mailto:contact@inkinno.com">contact@inkinno.com</a></footer>
+<script src="../js/landing.js"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},Q=[["표를 보여 달라고 한다", "Ask to see her ticket", "give", "설", "Seol", "돌려줘야 하는데, 저를 못 알아봐요. 매일 처음 보는 사람처럼 인사해요.", "I have to return it, but he doesn’t recognize me. Every night he greets me as if we’ve never met.", "empty-seat-platform", "seol-give", "left:71%;height:168%;top:5%"], ["탐정 도겸을 부른다", "Call Detective Dogyeom", "wave", "도겸", "Dogyeom", "이상하군. 분명히 알고 있었는데. 조금 전까지는.", "How odd. I’m sure I knew. Just a moment ago.", "empty-seat-carriage", "dogyeom-think", "left:71%;height:185%;top:5%"], ["티키에게 간식을 주고 묻는다", "Give Tiki a snack and ask", "give", "티키", "Tiki", "아, 하나 더. 너도 네 발밑은 세지 마라. 아직은.", "Oh, and another thing. Don’t count what’s at your own feet. Not yet.", "empty-seat-hall", "tiki", "left:68%;height:118%;top:6%"], ["빈자리에 먼저 앉아 본다", "Sit in the empty seat yourself", "shock", "유리창", "The window", "한참 뒤에 아주 작은 글씨가 하나 떠올랐다. ‘눈.’", "After a long while, one very small word appeared. ‘Snow.’", "empty-seat-seat", "haru-sit", "left:70%;height:128%;top:9%"], ["역장실 문을 두드린다", "Knock on the stationmaster’s door", "hips", "역장", "Stationmaster", "11시 47분. 이 시계는 십일 년째 이 시각이란다.", "11:47. This clock has said so for eleven years.", "empty-seat-baggage", "stationmaster-think", "left:71%;height:185%;top:5%"]],I='img/';
+ var asked=[],half=-1,box=$('scenes'),asks=$('asks');
+ function pic(n,s){return '<img class="who" alt="" src="'+I+'p-'+n+'.webp" style="'+s+'">'}
+ function scene(bg,who,still){
+  var d=document.createElement('div');d.className='scene'+(still?'':' paint');d.innerHTML='<img class="bg" alt="" src="'+I+'bg-'+bg+'.webp">'+who;
+  var im=d.querySelectorAll('img'),n=im.length,go=function(){if(--n)return;box.append(d);setTimeout(function(){while(box.children.length>1&&box.lastChild!==box.firstChild&&box.lastChild===d)box.firstChild.remove()},still?0:1200)};
+  [].forEach.call(im,function(i){if(i.complete)go();else i.onload=i.onerror=go});
+ }
+ function haru(p){return pic('haru-'+p,'left:53%;height:118%;top:38%')}
+ function opening(){scene('empty-seat-platform',pic('seol-side','left:77%;height:172%;top:6%;--f:-1')+haru('think'),!box.children.length)}
+ function words(){
+  var last=asked[asked.length-1],end=asked.length===3,q=Q[last];
+  $('by').textContent=q?T(q[3],q[4]):'';$('says').textContent=q?T(q[5],q[6]):T('매일 막차를 타는 하얀 손님. 그런데 내리는 걸 본 사람이 없습니다.','A pale passenger boards the last train every night. Nobody has ever seen her get off.');
+  $('ask').textContent=end?T('문이 닫혔습니다. 다섯 결말 중 하나가 앱에서 기다립니다.','The doors are closed. One of five endings is waiting in the app.'):half>=0?T('하루가 마음먹었습니다. 한 번 더 누르면 묻습니다.','Haru is ready. Tap again to ask.'):asked.length?T('1분이 지났습니다. 다음은 무엇을 물을까요?','One minute gone. What will you ask next?'):T('출발까지 3분, 물을 수 있는 건 세 가지.','Three minutes to departure. Three questions.');
+  asks.textContent='';Q.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.textContent=T(q[0],q[1]);b.disabled=asked.indexOf(i)>=0||end;b.className=asked.indexOf(i)>=0?'done':i===half?'half':'';b.setAttribute('aria-pressed',String(i===half));b.onclick=function(){tap(i)};asks.append(b)});
+  if(end){var r=document.createElement('button');r.type='button';r.textContent=T('다른 걸 물어보기','Ask something else');r.onclick=function(){asked=[];half=-1;opening();words()};asks.append(r)}
+ }
+ function tap(i){
+  if(half!==i){half=i;var top=box.lastChild,h=top&&top.querySelector('[src*="p-haru-"]');if(h&&!asked.length)h.src=I+'p-haru-'+Q[i][2]+'.webp'}
+  else{asked.push(i);half=-1;if(asked.length===3){setTimeout(function(){if(asked.length===3)scene('empty-seat-leaving',haru('wave'))},4200)}scene(Q[i][7],pic(Q[i][8],Q[i][9]))}
+  words();var b=asks.children[i];if(b.disabled)b=[].filter.call(asks.children,function(x){return !x.disabled})[0];b.focus({preventScroll:true});
+ }
+ document.documentElement.addEventListener('langchange',words);opening();words();
+})();
+</script>
+</body></html>

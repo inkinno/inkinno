@@ -1,0 +1,15 @@
+.rig{position:relative;aspect-ratio:880/940;transform-origin:50% 100%;animation:rbreath 3s ease-in-out infinite}
+.rig img,.rig .head,.rig .arm{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.rig .tail{transform-origin:65.9% 85.6%;animation:rtail 1.7s ease-in-out infinite}
+.rig .head{transform-origin:50% 61.2%;animation:rhead 4.2s ease-in-out infinite}
+.rig .arm{transform-origin:25.6% 67%;animation:rarm 2.4s ease-in-out infinite}
+.rig .shut{animation:rshut 4.6s steps(1) infinite}.rig .eyes{animation:reyes 4.6s steps(1) infinite}
+.rig.brushing .arm{animation:rbrush .42s ease-in-out infinite}
+@keyframes rbreath{50%{transform:scale(.988,1.018)}}
+@keyframes rtail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes rhead{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+@keyframes rarm{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes rbrush{0%,100%{transform:translate(4%,-3%) rotate(69deg)}50%{transform:translate(10%,-3%) rotate(69deg)}}
+@keyframes rshut{0%,95%{opacity:0}96%,100%{opacity:1}}
+@keyframes reyes{0%,95%{opacity:1}96%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.rig,.rig *{animation:none!important}.rig .shut{opacity:0}}

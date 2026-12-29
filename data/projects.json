@@ -8,6 +8,22 @@
     "tags": ["Flutter", "Android", "WAV", "Google Play"]
   },
   {
+    "id": "inkrail",
+    "title": "잉크레일 (Inkrail) - 묻는 말에 따라 바뀌는 이야기",
+    "description": "고른 말에 따라 결말이 달라지는 수채화 단편 일곱 편을 담은 안드로이드 이야기 앱입니다. 결말은 모두 서른여덟 개이고, 받아 둔 이야기는 인터넷 없이도 열립니다.",
+    "thumbnail": "assets/img/inkrail.jpg",
+    "link": "inkrail/",
+    "tags": ["Flutter", "Android", "Story", "Google Play"]
+  },
+  {
+    "id": "catfaces",
+    "title": "CatFaces - 고양이랑 3분 양치",
+    "description": "여섯 곳을 30초씩, 고양이 친구와 함께 닦는 어린이 양치 앱입니다. 카메라 영상은 기기 안에서만 확인하고 저장하거나 보내지 않습니다.",
+    "thumbnail": "assets/img/catfaces.jpg",
+    "link": "catfaces/",
+    "tags": ["Flutter", "Android", "Kids", "Google Play"]
+  },
+  {
     "id": "puppet2d",
     "title": "Puppet2D - 2D 컷아웃 퍼펫",
     "description": "관절 단위 조각으로 나눈 2D 인형을 드래그로 포즈 잡는 데스크톱 툴입니다. 손·발 끝을 끌면 팔·다리가 따라오는 IK, 관절별 앞뒤 깊이와 원근, 카메라 앵글, 포즈 JSON 불러오기와 PNG 스틸컷 내보내기를 지원합니다.",

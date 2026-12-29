@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- fonts: Bagel Fat One:400, Noto Sans KR:500, Noto Sans KR:800 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="CatFaces | Three minutes of brushing with a cat">CatFaces | 고양이랑 딱 3분 양치</title>
+<link rel="canonical" href="https://inkinno.com/catfaces/">
+<meta property="og:title" content="CatFaces | 고양이랑 딱 3분 양치">
+<meta property="og:description" content="여섯 곳을 30초씩, 고양이 친구와 함께 닦는 어린이 양치 앱. 카메라 영상은 휴대폰 밖으로 나가지 않아요.">
+<meta property="og:image" content="https://inkinno.com/assets/img/catfaces.jpg">
+<meta name="description" data-en-content="Six spots, 30 seconds each, with a cat friend: a toothbrushing app for kids. Camera video never leaves the phone." content="여섯 곳을 30초씩, 고양이 친구와 함께 닦는 어린이 양치 앱. 카메라 영상은 휴대폰 밖으로 나가지 않아요.">
+<link rel="icon" href="img/icon.webp">
+<link rel="stylesheet" href="fonts/base.css">
+<link rel="stylesheet" href="catrig.css">
+<style>
+:root{--navy:#10264b;--aqua:#2cc4bd;--coral:#ff6a5e;--white:#fff;--foam:#dff6f3;--yolk:#ffd23c;--out:cubic-bezier(.16,1,.3,1);--w:clamp(34px,6.2vw,92px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--coral) var(--foam)}::selection{background:var(--navy);color:#fff}
+body{font:500 1.1rem/1.7 'Noto Sans KR',sans-serif;color:var(--navy);background:var(--aqua);word-break:keep-all;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:.25em}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2{font:400 1em/1.12 'Bagel Fat One',sans-serif;text-wrap:balance;letter-spacing:-.01em}
+:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-radius:8px}
+.top{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:clamp(8px,1.6vw,22px);height:64px;padding:0 clamp(14px,3vw,40px);background:var(--white);border-bottom:4px solid var(--navy)}
+.top .name{font:400 1.55rem/1 'Bagel Fat One';text-decoration:none;margin-inline-end:auto}
+.lang{font:inherit;font-size:1rem;color:var(--navy);background:#fff;border:3px solid var(--navy);border-radius:99px;height:44px;padding:0 10px;max-width:11.5em;cursor:pointer}
+.get{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;font-weight:800;font-size:1.22rem;line-height:1.2;background:var(--yolk);border:4px solid var(--navy);border-radius:99px;padding:15px 28px 15px 18px;transition:scale .4s var(--out),background .2s}
+.get:hover{scale:1.04;background:#ffdc62}.get:active{scale:.97}.get svg{width:32px;height:32px;padding:5px;background:#fff;border-radius:50%}
+.top .get{font-size:1rem;padding:5px 15px 5px 7px;border-width:3px}.top .get svg{width:28px;height:28px}
+.squeeze{position:relative;overflow-x:clip}
+#paste{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}#paste path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* 튜브 */
+.hero{height:100svh;min-height:680px;position:relative;overflow:clip;overflow-clip-margin:0}
+.tube{position:absolute;left:0;top:calc(43% + 10px);height:clamp(330px,48vh,460px);width:76vw;z-index:2}
+.tube .body{position:absolute;inset:0;background:linear-gradient(var(--coral) 0 0) 0 0/100% 9% no-repeat,linear-gradient(var(--coral) 0 0) 0 100%/100% 9% no-repeat,var(--white);border:solid var(--navy);border-width:6px 6px 6px 0;border-radius:0 34px 34px 0}
+.tube .neck{position:absolute;left:calc(100% - 6px);top:11%;height:78%;width:auto}
+.label{position:absolute;inset:9% 3% 9% clamp(20px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,20px);align-items:flex-start}
+.label h1{font-size:clamp(3rem,7.3vw,6rem);line-height:1}
+.label p{max-width:31em}.label .buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.label small{font-size:.98rem}
+#cat{position:absolute;z-index:3;width:clamp(180px,21vw,310px);right:13%;bottom:calc(100% - 13px)}
+/* 여섯 곳 */
+.stop{min-height:92vh;display:grid;align-items:center;padding:60px clamp(20px,8vw,130px)}
+.stop .in{position:relative;z-index:2;width:min(44%,520px)}
+.stop:nth-of-type(odd) .in{justify-self:end}
+.stop h2{font-size:clamp(2.2rem,4.5vw,4rem);margin:26px 0 12px}
+.stop .in>img{width:min(100%,300px)}.stop .sq{border:5px solid var(--navy);border-radius:26px}
+.spot{font-weight:800;margin-top:16px;border-top:4px solid var(--navy);padding-top:10px;display:flex;justify-content:space-between;gap:16px}.spot span:last-child{white-space:nowrap}
+.s1,.s5{background:var(--aqua)}.s2,.s6{background:var(--coral)}.s3{background:var(--foam)}.s4{background:#ffb8c9}
+.germs{display:flex;align-items:end}.germs img{width:36%}.germs img:nth-child(2){width:44%;margin:0 -5%}
+.medals{display:flex}.medals img{width:38%;margin-right:-4%}.dress{display:block;width:min(74%,300px)}
+#clock{position:fixed;z-index:15;left:50%;top:60px;margin-left:-1.75em;width:3.5em;justify-content:center;display:flex;font:400 clamp(1.9rem,3.6vw,3.2rem)/1 'Bagel Fat One';background:var(--navy);color:#fff;border-radius:0 0 20px 20px;padding:12px 10px 12px;opacity:0;translate:0 -40px;transition:opacity .3s,translate .5s var(--out);perspective:500px;pointer-events:none}
+#clock.on{opacity:1;translate:0 0}#clock span{display:inline-block;min-width:.64em;text-align:center}#clock .flip{animation:flip .38s var(--out)}
+@keyframes flip{from{transform:rotateX(-85deg);opacity:.2}}
+#rider{position:absolute;z-index:3;left:0;top:0;width:clamp(96px,13vw,190px);pointer-events:none;opacity:0;transition:opacity .3s}#rider.on{opacity:1}
+/* 칫솔 위 */
+.done{background:var(--foam);position:relative;height:104vh;min-height:760px;overflow:clip}
+.done .in{position:relative;z-index:2;margin-left:auto;width:62%;padding:clamp(150px,20vh,200px) clamp(20px,6vw,100px) 0;max-width:900px}
+.done h2{font-size:clamp(2.8rem,6.5vw,5.8rem)}.done p{margin-top:14px;max-width:26em}
+.brush{position:absolute;left:-2%;right:0;bottom:12%;height:clamp(150px,24vh,220px)}
+.handle{position:absolute;left:0;right:5%;bottom:0;height:46%;background:var(--coral);border:6px solid var(--navy);border-radius:0 60px 60px 0}
+.bris{position:absolute;right:8%;width:44%;bottom:calc(46% - 6px);height:54%;border:6px solid var(--navy);border-radius:16px 16px 0 0;background:repeating-linear-gradient(90deg,#fff 0 22px,var(--navy) 22px 26px,var(--aqua) 26px 48px,var(--navy) 48px 52px)}
+.pack{background:var(--navy);color:#fff;padding:clamp(90px,14vh,150px) clamp(20px,8vw,130px);overflow:hidden}
+.pack .in{display:grid;grid-template-columns:1fr 1.25fr;gap:40px clamp(30px,6vw,100px);align-items:center;max-width:1300px;margin:auto}
+.pack h2,.box h2,.panel h2{font-size:clamp(2.5rem,5.4vw,4.8rem)}.pack p{margin:16px 0 26px;max-width:26em}
+.pack :focus-visible{outline-color:var(--yolk)}
+.tear{font-weight:800;background:#fff;color:var(--navy);border:0;border-radius:99px;padding:14px 28px}.tear:hover{background:var(--foam)}
+.table{position:relative;height:clamp(330px,40vw,500px)}
+.foil{position:absolute;left:50%;top:50%;height:92%;aspect-ratio:480/725;translate:-50% -50%;background:none;border:0;padding:0;z-index:4;transition:translate .7s var(--out),rotate .7s var(--out),opacity .4s .25s}.foil img{height:100%;width:100%;object-fit:contain}
+.foil:hover{rotate:-3deg}.open .foil{translate:-50% 120%;rotate:14deg;opacity:0;pointer-events:none}
+.card{position:absolute;left:50%;top:50%;height:70%;aspect-ratio:600/840;translate:-50% -50%;transition:translate .9s var(--out),rotate .9s var(--out)}
+.card .ph{position:absolute;left:9%;top:9%;width:82%;height:84%;object-fit:cover;border-radius:8px}.card .fr{position:absolute;inset:0;width:100%;height:100%}
+.card b{position:absolute;left:10%;right:10%;bottom:6.5%;background:#fff;color:var(--navy);text-align:center;font-size:clamp(.72rem,1.2vw,1rem);line-height:2}
+.open .card:nth-child(1){translate:-150% -46%;rotate:-9deg}.open .card:nth-child(2){translate:-50% -54%;z-index:2}.open .card:nth-child(3){translate:50% -46%;rotate:9deg}
+.box{background:var(--coral);padding:clamp(90px,14vh,150px) clamp(20px,8vw,130px)}
+.box .in{max-width:1300px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:34px clamp(18px,3vw,48px);align-items:end}
+.box h2{grid-column:1/-1}.box img{width:100%;border:5px solid var(--navy);border-radius:24px}.box figcaption{margin-top:14px}.box b{font:400 1.5rem/1.3 'Bagel Fat One';display:block}
+.box figure:nth-of-type(1){align-self:start}
+.panel{background:var(--white);padding:clamp(90px,14vh,150px) clamp(20px,8vw,130px)}
+.panel .in{max-width:1080px;margin:auto}.panel>div>p{margin:14px 0 30px;max-width:34em}
+.panel dl{border:5px solid var(--navy);border-top-width:18px}.panel dl div{display:grid;grid-template-columns:1fr 1.5fr;gap:4px 24px;padding:14px clamp(14px,2.5vw,28px);border-bottom:2px solid var(--navy)}.panel dl div:last-child{border:0}
+.panel dt{font-weight:800}.panel dd{margin:0}
+.last{background:var(--aqua);text-align:center;padding:clamp(100px,16vh,170px) 20px 0;overflow:hidden}
+.last h2{font-size:clamp(3rem,8vw,6rem);margin-bottom:26px}.last small{display:block;margin:12px 0 34px;font-size:1rem}.last #bye{width:min(70vw,430px);margin:0 auto -5%}
+footer{position:relative;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:22px clamp(16px,4vw,64px);font-size:1rem}footer a{padding:8px 0}
+@media(max-width:820px){
+ .top{gap:6px;padding:0 10px}.top .name{font-size:1.15rem}.lang{max-width:7.4em;font-size:.92rem;padding:0 6px}.top .get{font-size:.92rem;gap:7px;padding-right:11px}
+ .top .get svg{display:none}.top .get{padding:9px 13px}.spot{flex-wrap:wrap;gap:0 14px}
+ .tube{top:38%;height:clamp(370px,50vh,430px);width:82vw}.label{left:18px;right:10px;inset-inline-end:10px}.label h1{font-size:clamp(2.5rem,11.8vw,3.8rem)}.label p{font-size:1rem;line-height:1.55}.label .get{font-size:1rem;gap:8px;padding:9px 14px 9px 9px}.tube .neck{height:44%;top:28%}
+ #cat{width:min(44vw,24vh);right:26%}
+ .stop{padding:40px 20px;min-height:86vh}.stop .in{width:74%}.stop .in>img{width:min(70%,230px)}
+ #clock{padding:8px 10px 9px}
+ .done{height:86vh;min-height:620px}.brush{height:130px}
+ .pack .in,.box .in{grid-template-columns:1fr}.card{height:56%}.open .card:nth-child(1){translate:-128% -46%}.open .card:nth-child(3){translate:28% -46%}.box figure{max-width:320px}.box figure:nth-of-type(2){justify-self:end}
+ .panel dl div{grid-template-columns:1fr}
+}
+@media(max-width:380px){.done .in{width:56%;padding-left:12px}.stop .in{width:68%}.label .get{font-size:.9rem;padding-right:11px}.label small{font-size:.86rem}.label h1{font-size:2.3rem}.label{gap:9px}.label p{font-size:.95rem}}
+@media(max-width:820px){:lang(en) .label h1{font-size:clamp(2.2rem,10vw,3.4rem)}}
+:lang(zh-Hans) :is(h1,h2){-webkit-text-stroke:.035em}
+/* 다른 언어: 제목이 길다 */
+:root:not(:lang(ko),:lang(en)) .label h1{font-size:clamp(2.5rem,5.6vw,4.8rem)}
+:lang(ja),:lang(zh){word-break:normal;line-break:strict}:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}:lang(hi) :is(h1,h2),:lang(th) :is(h1,h2){line-height:1.3!important}
+@media(max-width:820px){:root:lang(ja) .done h2{font-size:1.75rem}}
+@media(max-width:820px){:root:lang(th) .label h1{font-size:clamp(1.75rem,8vw,3rem)}}
+/* 아랍어: 튜브와 치약 줄의 자리는 그대로, 글만 오른쪽부터 */
+[dir=rtl] :is(.squeeze,.table,#clock){direction:ltr}[dir=rtl] :is(.label,.stop .in,.done .in){direction:rtl}[dir=rtl] .label{align-items:flex-start}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#clock,#rider{display:none}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="name" href="#top">CatFaces</a><select id="lang" class="lang" aria-label="Language, 언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="es" lang="es">Español</option><option value="pt-BR" lang="pt-BR">Português (BR)</option><option value="id" lang="id">Bahasa Indonesia</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="tr" lang="tr">Türkçe</option><option value="vi" lang="vi">Tiếng Việt</option><option value="th" lang="th">ไทย</option><option value="hi" lang="hi">हिन्दी</option><option value="ru" lang="ru">Русский</option><option value="nl" lang="nl">Nederlands</option><option value="ar" lang="ar">العربية</option></select><a class="get" data-store="com.inkinno.catfaces" href="https://play.google.com/store/apps/details?id=com.inkinno.catfaces"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get the app">앱 받기</span></a></header>
+<main id="top">
+<div class="squeeze" id="squeeze"><svg id="paste" aria-hidden="true"></svg><div id="rider" aria-hidden="true"></div>
+<section class="hero"><div class="tube"><div class="body"></div>
+ <svg class="neck" viewBox="0 0 190 340" aria-hidden="true" id="neck"><path d="M0 4 L74 84 V256 L0 336Z" fill="#fff" stroke="#10264b" stroke-width="8" stroke-linejoin="round"/><path d="M74 104h104v132H74z" fill="#ff6a5e" stroke="#10264b" stroke-width="8" stroke-linejoin="round"/><path d="M100 104v132M126 104v132M152 104v132" stroke="#10264b" stroke-width="6"/></svg>
+ <div id="cat"></div>
+ <div class="label"><h1 data-en="Three minutes,<br>with a cat">고양이랑<br>딱 3분 양치</h1><p data-en="Six spots, 30 seconds each. A cat friend brushes along until the clock runs out.">여섯 곳을 30초씩. 시계가 다 돌 때까지 고양이 친구가 같이 닦아요.</p><div class="buy"><a class="get" data-store="com.inkinno.catfaces" href="https://play.google.com/store/apps/details?id=com.inkinno.catfaces"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get it on Google Play">Google Play에서 받기</span></a><small data-en="Android. Free, with ads.">안드로이드용. 무료이며 광고가 있어요.</small></div></div></div></section>
+<section class="stop s1"><div class="in"><img src="img/tut_phone_eye.webp" alt="" class="sq"><h2 data-en="The camera watches the hand">카메라가 손을 봐요</h2><p data-en="Stand the phone up. The front camera follows the brushing hand and shows which spot comes next.">휴대폰을 세워 두면 앞 카메라가 칫솔 쥔 손을 보고 지금 닦을 곳을 알려 줘요.</p><p class="spot"><span data-en="Top teeth, my left">윗니, 내 왼쪽</span> <span data-en="30 seconds">30초</span></p></div></section><section class="stop s2"><div class="in"><span class="germs"><img src="img/germ_hit.webp" alt=""><img src="img/germ_defeated.webp" alt=""><img src="img/germ_hit.webp" alt=""></span><h2 data-en="Scrub, and the germs run">쓱싹하면 세균이 도망가요</h2><p data-en="The more the hand moves, the dizzier they get.">손을 움직일수록 세균이 어질어질.</p><p class="spot"><span data-en="Top teeth, front">윗니, 앞쪽</span> <span data-en="30 seconds">30초</span></p></div></section><section class="stop s3"><div class="in"><img src="img/mascot_right.webp" alt=""><h2 data-en="The cat brushes too">고양이도 같이 닦아요</h2><p data-en="Nobody brushes alone. The cat friend keeps the same pace.">혼자 하는 양치가 아니에요. 옆에서 고양이 친구가 똑같이 닦아요.</p><p class="spot"><span data-en="Top teeth, my right">윗니, 내 오른쪽</span> <span data-en="30 seconds">30초</span></p></div></section><section class="stop s4"><div class="in"><span class="dress" id="dress"></span><h2 data-en="Brushing fills the coin jar">닦을수록 코인이 쌓여요</h2><p data-en="Spend the coins on clothes and hats for the cat.">모은 코인으로 옷과 모자를 골라 내 고양이를 꾸며요.</p><p class="spot"><span data-en="Bottom teeth, my left">아랫니, 내 왼쪽</span> <span data-en="30 seconds">30초</span></p></div></section><section class="stop s5"><div class="in"><span class="medals"><img src="img/badge_morning.webp" alt=""><img src="img/badge_night.webp" alt=""><img src="img/badge_streak7.webp" alt=""></span><h2 data-en="Medals for morning and night">아침에도, 밤에도 메달</h2><p data-en="Three days, seven days, thirty days in a row, each with its own medal.">사흘, 이레, 서른 날. 이어서 닦으면 메달이 늘어나요.</p><p class="spot"><span data-en="Bottom teeth, front">아랫니, 앞쪽</span> <span data-en="30 seconds">30초</span></p></div></section><section class="stop s6"><div class="in"><img src="img/mascot_lower.webp" alt=""><h2 data-en="Almost there">거의 다 왔어요</h2><p data-en="The last 30 seconds. A card pack is waiting at the end.">마지막 30초. 끝나면 카드팩이 기다리고 있어요.</p><p class="spot"><span data-en="Bottom teeth, my right">아랫니, 내 오른쪽</span> <span data-en="30 seconds">30초</span></p></div></section>
+<section class="done"><div class="in"><h2 data-en="All squeezed out!">다 닦았다!</h2><p data-en="Exactly three minutes, all six spots.">딱 3분, 여섯 곳 모두 끝났어요.</p></div><div class="brush" id="brush"><div class="bris" id="bris"></div><div class="handle"></div></div></section>
+</div>
+<div id="clock" aria-hidden="true"></div>
+<section class="pack"><div class="in"><div><h2 data-en="Now open your card pack">이제 카드팩을 뜯어요</h2><p data-en="25 cat breeds hide inside. Brush again to fill the cat book.">고양이 25종이 숨어 있어요. 또 닦으면 도감이 한 장씩 채워져요.</p><button class="tear" type="button" id="tear"></button></div><div class="table" id="table"><div class="card"></div><div class="card"></div><div class="card"></div><button class="foil" type="button" id="foil" aria-label="카드팩 뜯기" data-en-label="Open the card pack"><img src="img/pack_closed.webp" alt="" loading="lazy"></button></div></div></section>
+<section class="box"><div class="in"><h2 data-en="Also in the box">상자 안에 같이 들어 있어요</h2>
+<figure><img src="img/s-04_cat_picker.webp" width="720" height="1280" loading="lazy" alt="고양이 고르기 화면" data-en-alt="Cat picker screen (Korean)"><figcaption><b data-en="12 cat friends">고양이 친구 12마리</b><span data-en="Pick one and dress it from head to paw.">한 마리를 골라 머리부터 발끝까지 꾸며요.</span></figcaption></figure>
+<figure><img src="img/s-05_lookalike.webp" width="720" height="1280" loading="lazy" alt="닮은 고양이 찾기 화면" data-en-alt="Lookalike screen (Korean)"><figcaption><b data-en="My lookalike cat">나와 닮은 고양이</b><span data-en="One photo finds the breed that looks like you.">사진 한 장으로 나와 닮은 고양이를 찾아요.</span></figcaption></figure>
+<figure><img src="img/s-08_sticker_room.webp" width="720" height="1280" loading="lazy" alt="3D 스티커 방 화면" data-en-alt="3D sticker room screen (Korean)"><figcaption><b data-en="A 3D sticker room">3D 스티커 방</b><span data-en="Drag in a tub, a clock and the cats.">욕조와 시계, 고양이를 끌어다 붙여요.</span></figcaption></figure></div></section>
+<section class="panel"><div class="in"><h2 data-en="Label for grown-ups">보호자용 표시사항</h2><p data-en="What goes in, and what does not.">무엇이 들어 있고 무엇이 없는지 적었습니다.</p><dl><div><dt data-en="Camera video and face photos">카메라 영상과 얼굴 사진</dt><dd data-en="Checked on the device only. Never saved, sent or used to train AI">기기 안에서만 확인. 저장, 전송, 인공지능 학습 안 함</dd></div><div><dt data-en="Sign-up">회원가입</dt><dd data-en="None">없음</dd></div><div><dt data-en="Name, age, contacts">이름, 나이, 연락처</dt><dd data-en="Never asked">묻지 않음</dd></div><div><dt data-en="Banner ads">배너 광고</dt><dd data-en="None">없음</dd></div><div><dt data-en="Rewarded ads">보상형 광고</dt><dd data-en="Only when chosen. Requested as child-directed, G-rated">직접 고를 때만. 어린이용 G 등급으로 요청</dd></div><div><dt data-en="What ads use">광고가 쓰는 정보</dt><dd data-en="Google AdMob uses the ad ID, device details and similar data. See the privacy policy">구글 애드몹이 광고 ID와 기기 정보 등을 씁니다. 자세한 내용은 개인정보처리방침에 있습니다</dd></div><div><dt data-en="Brushing record and coins">양치 기록과 코인</dt><dd data-en="Kept on the phone">휴대폰 안에만 보관</dd></div><div><dt data-en="Diagnosis or treatment">진단, 치료 효과</dt><dd data-en="None. A habit app, not a medical device">없음. 의료 기기가 아닌 습관 놀이 앱</dd></div></dl></div></section>
+<section class="last"><h2 data-en="Start tonight">오늘 저녁부터 3분</h2><a class="get" data-store="com.inkinno.catfaces" href="https://play.google.com/store/apps/details?id=com.inkinno.catfaces"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get it on Google Play">Google Play에서 받기</span></a><small data-en="Android. Free, with ads.">안드로이드용. 무료이며 광고가 있어요.</small><div id="bye"></div></section>
+</main>
+<footer><span>© 2026 inkinno</span><a href="https://inkinno.com" data-en="inkinno home">inkinno 홈</a><a href="https://inkinno.com/privacy/catfaces" data-en="Privacy policy">개인정보처리방침</a><a href="mailto:contact@inkinno.com">contact@inkinno.com</a></footer>
+<script src="../js/landing.js"></script><script src="catrig.js"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,box=$('squeeze'),svg=$('paste'),paths=[],table=[],total=0,from=0,shown='';
+ catRig($('cat'),{hold:'brush',face:'happy'});catRig($('rider'),{hold:'brush',face:'happy',brushing:true});catRig($('dress'),{top:'dino',hat:'crown',hold:'balloon',face:'wink'});catRig($('bye'),{top:'hero',hold:'brush',face:'star',brushing:true});
+ function rect(e){var a=e.getBoundingClientRect(),b=box.getBoundingClientRect();return {l:a.left-b.left,t:a.top-b.top,w:a.width,h:a.height}}
+ // 노즐에서 칫솔까지 이음매 없는 치약 한 줄
+ function build(){
+  var W=box.clientWidth,H=box.clientHeight,n=rect($('neck')),b=rect($('bris')),w=Math.max(34,Math.min(92,W*.062)),small=W<=820,x0=n.l+n.w*.92,y0=n.t+n.h/2,d='M'+x0+' '+y0,px,py;
+  var rx=Math.min(W-w*.75,x0+w*1.5);d+=' C'+(rx-w*.1)+' '+y0+' '+rx+' '+(y0+w*.4)+' '+rx+' '+(y0+w*1.7);px=rx;py=y0+w*1.7;
+  [].forEach.call(document.querySelectorAll('.stop'),function(s,i){var r=rect(s),x=W*(i%2?(small?.07:.22):(small?.92:.76)),y=r.t+r.h*.5,g=(y-py)*.78;d+=' C'+px+' '+(py+g)+' '+x+' '+(y-g)+' '+x+' '+y;px=x;py=y;if(!i)from=y});
+  var by=b.t-w*.42,xl=b.l+w*.55,xr=b.l+b.w-w*.55,k=(by-py)*.6;d+=' C'+px+' '+(py+k)+' '+px+' '+by+' '+xl+' '+by+' L'+xr+' '+by;
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML='';
+  paths=[[1.14,'#10264b'],[1,'#fff'],[.72,'#ff6a5e'],[.42,'#fff'],[.2,'#2cc4bd']].map(function(p){var e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',d);e.setAttribute('stroke',p[1]);e.setAttribute('stroke-width',w*p[0]);svg.append(e);return e});
+  total=paths[0].getTotalLength();table=[];for(var i=0;i<=500;i++){var p=paths[0].getPointAtLength(total*i/500);table.push([p.x,p.y])}
+  paths.forEach(function(e){e.style.strokeDasharray=total+' '+(total+300)});draw();
+ }
+ function draw(){
+  if(!total)return;var top=-box.getBoundingClientRect().top,goal=top+innerHeight*(.62+.36*Math.max(0,1-top/(innerHeight*.5))),i=0,bot=box.clientHeight-innerHeight;
+  while(i<500&&table[i][1]<goal&&!(table[i][1]>=table[500][1]-2))i++;
+  // 마지막 구간은 칫솔 위에 옆으로 눕는다
+  if(i<500&&table[i][1]>=table[500][1]-2){var k=Math.min(1,Math.max(0,(top-(bot-innerHeight*.35))/(innerHeight*.3)));i=Math.round(i+(500-i)*k)}
+  if(calm)i=500;var len=total*i/500;paths.forEach(function(e){e.style.strokeDashoffset=total-len});
+  var p=table[i],r=$('rider');r.style.translate=(p[0]-r.offsetWidth/2)+'px '+(p[1]-r.offsetHeight*.98)+'px';r.classList.toggle('on',top>innerHeight*.45);
+  var a=table[0],f=table.findIndex(function(q){return q[1]>=from-innerHeight*.45}),e=table.findIndex(function(q){return q[1]>=table[500][1]-2}),left=180*(1-Math.min(1,Math.max(0,(i-f)/(e-f))));left=Math.round(left);
+  var t=Math.floor(left/60)+':'+('0'+left%60).slice(-2),c=$('clock');c.classList.toggle('on',top>innerHeight*.35&&top<bot+innerHeight*.35);
+  if(t!==shown){if(!c.children.length)for(var j=0;j<4;j++)c.append(document.createElement('span'));for(j=0;j<4;j++)if(t[j]!==shown[j]){var s=document.createElement('span');s.textContent=t[j];s.className=t[j]===':'?'':'flip';c.replaceChild(s,c.children[j])}shown=t}
+ }
+ var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;draw()})}},{passive:true});
+ new ResizeObserver(build).observe(box);document.fonts.ready.then(build);
+ // 카드팩
+ var C=[['ragdoll','랙돌','Ragdoll'],['bombay','봄베이','Bombay'],['bengal','벵갈','Bengal'],['siamese','샴','Siamese'],['persian','페르시안','Persian'],['munchkin','먼치킨','Munchkin'],['sphynx','스핑크스','Sphynx'],['russian_blue','러시안 블루','Russian Blue'],['korean_shorthair','코리안 숏헤어','Korean Shorthair'],['scottish_fold','스코티시 폴드','Scottish Fold'],['turkish_angora','터키시 앙고라','Turkish Angora'],['norwegian_forest','노르웨이 숲','Norwegian Forest']],hand=[],tb=$('table');
+ function names(){[].forEach.call(tb.querySelectorAll('.card'),function(c,i){var k=hand[i];if(k)c.querySelector('b').textContent=T(k[1],k[2])});$('tear').textContent=tb.classList.contains('open')?T('새 팩 꺼내기','Take a new pack'):T('카드팩 뜯기','Open the pack')}
+ function deal(){hand=C.slice().sort(function(){return Math.random()-.5}).slice(0,3);var F=['common','rare','epic'];[].forEach.call(tb.querySelectorAll('.card'),function(c,i){c.innerHTML='<img class="ph" alt="" src="img/cat-'+hand[i][0]+'.webp"><img class="fr" alt="" src="img/card_frame_'+F[i]+'.webp"><b></b>'});names()}
+ function flip(){if(tb.classList.contains('open')){tb.classList.remove('open');setTimeout(deal,700)}else tb.classList.add('open');names()}
+ $('tear').onclick=flip;$('foil').onclick=function(){flip();$('tear').focus({preventScroll:true})};deal();
+ document.documentElement.addEventListener('langchange',names);
+})();
+</script>
+</body></html>
