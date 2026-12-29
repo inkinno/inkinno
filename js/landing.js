@@ -1,6 +1,6 @@
 /* 언어 전환. 한국어는 본문에, 영어는 data-en* 속성에 있고, 나머지는 i18n/<언어>.json 이 영어 문장을 열쇠로 갖는다. */
 /* App Store 에 나오면 아래 따옴표 안에 주소만 넣는다. 예: 'https://apps.apple.com/app/id1234567890'
-   비어 있으면 Google Play 단추만 나온다. 주소가 있으면 컴퓨터에는 두 단추, 아이폰에는 App Store, 안드로이드에는 Google Play 만 나온다. */
+   비어 있으면 App Store 단추가 '준비 중' 창을 연다. 아이폰과 아이패드에는 App Store 단추만, 나머지에는 두 단추가 다 나온다. */
 var APP_STORE = {
   'com.emojigamehub.app': '',  // 잉크레일
   'com.inkinno.catfaces': ''   // 고양이 양치
@@ -10,15 +10,18 @@ var APP_STORE = {
   var codes = [].map.call(sel.options, function (o) { return o.value; });
   var alias = { nb: 'no', nn: 'no', tl: 'fil', 'in': 'id', pt: 'pt-BR' };
   var play = { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' };
-  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), android = /Android/.test(navigator.userAgent);
-  var here = document.querySelector('[data-store]').dataset.store;
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var url = APP_STORE[document.querySelector('[data-store]').dataset.store], soon = document.getElementById('soon');
   document.querySelectorAll('[data-store]').forEach(function (a) {
-    var url = APP_STORE[a.dataset.store]; if (!url || android) return;
-    if (a.closest('nav, header')) { if (apple) { a.href = url; a.removeAttribute('data-store'); } return; }
-    var b = a.cloneNode(false); b.removeAttribute('data-store'); b.href = url; b.textContent = 'App Store'; b.classList.add('ios'); a.after(b);
+    var top = a.closest('nav, header'), b = document.createElement(url ? 'a' : 'button');
+    if (top && !apple) return;
+    b.className = top ? 'get' : 'get ios';
+    if (url) b.href = url; else { b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); b.onclick = function () { soon.showModal(); }; }
+    if (top) b.setAttribute('data-en', a.querySelector('[data-en]').getAttribute('data-en')); // 위쪽 단추는 '앱 받기' 그대로
+    b.textContent = top ? a.textContent.trim() : 'App Store'; a.after(b);
     if (apple) a.remove();
   });
-  var both = !!APP_STORE[here];
+  soon.addEventListener('click', function (e) { if (e.target === soon) soon.close(); });
   function find(tag) {
     if (!tag) return '';
     var l = String(tag).toLowerCase(), s = l.split(/[-_]/)[0];
@@ -45,7 +48,7 @@ var APP_STORE = {
     document.querySelectorAll('[data-store]').forEach(function (a) {
       a.href = 'https://play.google.com/store/apps/details?id=' + a.dataset.store + '&hl=' + (play[lang] || lang);
     });
-    if (both) document.querySelectorAll('[data-en^="Android. Free"]').forEach(function (e) { e.textContent = e.textContent.replace(/Android|안드로이드|أندرويد/, lang === 'ko' ? '아이폰, $&' : lang === 'ar' ? 'iPhone و$&' : 'iPhone, $&'); });
+    if (url) document.querySelectorAll('[data-en^="Android. Free"]').forEach(function (e) { e.textContent = e.textContent.replace(/Android|안드로이드|أندرويد/, lang === 'ko' ? '아이폰, $&' : lang === 'ar' ? 'iPhone و$&' : 'iPhone, $&'); });
     root.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
   function font(lang) {
