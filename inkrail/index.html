@@ -12,154 +12,201 @@
 <meta name="description" data-en-content="A story app where you choose what to say. Your choice changes how people react and how it ends. Seven short stories, 38 endings." content="읽으면서 할 말을 고르는 이야기 앱입니다. 고른 말에 따라 인물의 반응과 결말이 달라집니다. 단편 일곱 편, 결말 서른여덟 개.">
 <link rel="icon" href="img/icon.webp">
 <link rel="stylesheet" href="fonts/base.css">
-<link rel="stylesheet" href="mask.css">
 <style>
-:root{--night:#14264f;--ink:#2d2a3a;--paper:#f7f0df;--red:#b8452f;--green:#24573b;--e:cubic-bezier(.3,.7,.2,1)}
+:root{--ink:#2d2a3a;--paper:#fbf6e9;--red:#b8452f;--green:#24573b;--rail:19svh;--top:clamp(92px,13svh,140px);--out:.17;--e:cubic-bezier(.3,1.5,.5,1)}
+@supports (transition-timing-function:linear(0,1)){:root{--e:linear(0,.02 2%,.24 8%,.62 16%,.92 24%,1.07 32%,1.12 38%,1.1 45%,1.02 58%,.985 68%,.99 78%,1)}}
 *{box-sizing:border-box;margin:0}
-body{font:400 1.06rem/1.75 'Gowun Batang',serif;color:var(--ink);background:var(--paper) url(img/paper.webp);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:400 1.06rem/1.7 'Gowun Batang',serif;color:#fff;background:#14264f;word-break:keep-all;overflow-wrap:break-word}
 :lang(ja),:lang(zh-Hans),:lang(zh-Hant),:lang(th){word-break:normal}
-img{display:block;max-width:100%}a{color:inherit}
-h1,h2{font-weight:700;line-height:1.3;text-wrap:balance;letter-spacing:-.015em}:lang(ar) h1,:lang(ar) h2,:lang(hi) h1,:lang(hi) h2,:lang(th) h1,:lang(th) h2{letter-spacing:0;line-height:1.5}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
-.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:14px;height:64px;padding:0 clamp(16px,4vw,48px);color:#fff;transition:background .3s,color .3s}
-.bar.on{background:#f7f0dff5;color:var(--ink);box-shadow:0 1px 0 #2d2a3a22}
-.name{font-size:1.25rem;font-weight:700;margin-inline-end:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}.name img{border-radius:9px}
-.lang{font:inherit;font-size:.96rem;color:inherit;background:none;border:1.5px solid;border-radius:10px;height:42px;padding:0 8px;max-width:11em}.lang option{color:var(--ink);background:#fff}
-.get{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:60px;text-align:center;text-decoration:none;font:700 1.06rem/1.25 'Gowun Batang',serif;background:var(--red);color:#fff;padding:10px 22px;border:0;border-radius:12px;cursor:pointer;transition:translate .25s var(--e),background .2s}
-.get:hover{background:#9d3825;translate:0 -2px}.get svg{flex:none;background:#fff;border-radius:50%;padding:5px;width:32px;height:32px}
-.bar .get{min-height:42px;padding:4px 16px 4px 8px;font-size:.96rem;white-space:nowrap}.bar .get svg{width:28px;height:28px}
-.stores{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;max-width:100%}
-.stores+small{display:block;margin-top:12px;font-size:.95rem}
-.who{position:absolute;bottom:-4%;height:100%;width:0;animation:breath 4.6s ease-in-out infinite;transform-origin:50% 100%}.who+.who{animation-delay:-2s}
-@keyframes breath{50%{transform:scaleY(1.012)}}
-.who img{position:absolute;bottom:0;left:0;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .9s ease}.who.flip img{transform:translateX(-50%) scaleX(-1)}.who img.on{opacity:1}
-.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,70px);padding:88px clamp(20px,7vw,120px) 40px}
-.hero .sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:drift 26s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translateX(-1.6%)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0c1c44eb 30%,#0c1c4466 75%)}:dir(rtl) .hero:after{transform:scaleX(-1)}
-#snow{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.hero .txt{position:relative;z-index:4}.hero h1{font-size:clamp(2.1rem,3.3vw,3.3rem)}.hero p{margin:18px 0 28px;font-size:clamp(1.08rem,1.4vw,1.28rem);max-width:31em;color:#e9eeff}.hero small{color:#d3dcf7}
-.show{position:relative;z-index:2;height:min(76svh,680px);display:flex;justify-content:center}
-.phone{position:relative;height:100%;aspect-ratio:720/1165;border-radius:30px;overflow:hidden;border:7px solid #0b1230;background:#0b1230;box-shadow:0 26px 60px #0008}
-.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}.phone img.on{opacity:1}
-.show .who{z-index:2;left:calc(50% - min(76svh,680px)*.43);height:56%;bottom:-6%}
-.ride{height:800vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stop{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:88px clamp(24px,6vw,110px) 23vh;visibility:hidden}
-.stop:first-child{visibility:visible}
-.paint{position:relative;height:100%;min-height:0;will-change:opacity}
-.pic{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--brush) 0 0/100% 100%;mask:var(--brush) 0 0/100% 100%}.pic img{width:100%;height:100%;object-fit:cover}
-.say h2{font-size:clamp(1.9rem,3.4vw,3.2rem)}.hook{font-size:clamp(1.08rem,1.5vw,1.36rem);margin:16px 0 18px}.meta{color:#5d5566}
-.rail{position:absolute;inset:auto 0 0;height:19vh;pointer-events:none}
-.ties{position:absolute;inset:auto 0 0;height:5.2vh;background:linear-gradient(#6b5c55,#6b5c55) 0 0/100% 5px no-repeat,repeating-linear-gradient(90deg,#8d6f56 0 26px,transparent 26px 74px)}.ties:before{content:"";position:absolute;inset:5px 0 auto;height:4px;background:var(--paper)}
-.train{position:absolute;bottom:4.6vh;left:0;display:flex;align-items:flex-end;will-change:transform}
-.train>*{animation:sway .7s ease-in-out infinite}@keyframes sway{50%{translate:0 -1.5px}}
-.train img{height:clamp(62px,12vh,112px);width:auto;max-width:none}.eng{transform:scaleX(-1)}
-.sign{position:relative}.sign span{position:absolute;left:18%;right:20%;top:34%;height:33%;display:grid;place-items:center;font-weight:700;font-size:clamp(.9rem,2.2vh,1.25rem);line-height:1;color:var(--green)}
-.ask{padding:clamp(80px,13vh,140px) clamp(20px,6vw,110px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:center;max-width:1400px;margin:auto}
-.ask h2,.book h2{font-size:clamp(1.8rem,3.2vw,2.9rem)}
-#asks{display:grid;gap:10px;margin-top:28px}
-#asks button{font:700 1.04rem/1.4 'Gowun Batang',serif;text-align:start;min-height:56px;width:100%;color:var(--ink);background:#fffaf0;border:2px solid #4a4150;border-radius:12px;padding:10px 18px;cursor:pointer;transition:background .35s,color .35s}#asks button:hover{background:#f4e4c4}#asks button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.play{position:relative;height:min(78vh,680px);min-height:500px}.cut{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}.cut.on{opacity:1}.cut .who{bottom:12%;left:52%;height:80%;translate:26px 0;transition:translate 1.1s var(--e)}.cut.on .who{translate:0 0}.cut .who img{opacity:1}
-.box{position:absolute;z-index:2;inset:auto 4% 3%;background:#fbf6e9;border:2px solid #4a4150;border-radius:16px;padding:18px 22px;min-height:7.6em;box-shadow:0 8px 24px #2d2a3a2b}.box div{transition:opacity .3s}.box b{color:var(--red);display:block}
-.book{background:#dfe9d4 url(img/wash-sage.webp) center/cover;padding:clamp(80px,13vh,140px) clamp(20px,6vw,110px)}.book>div{max-width:1160px;margin:auto}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px);margin-top:44px}.shots img{width:100%;height:auto;border-radius:20px;border:2px solid #4a4150}.shots figcaption{margin-top:16px;line-height:1.65}.shots b{display:block;font-size:1.2rem;line-height:1.4;margin-bottom:4px}
-.rise{opacity:0;translate:0 34px;transition:opacity .9s ease,translate 1s var(--e)}.rise.in{opacity:1;translate:0 0}
-.end{position:relative;min-height:92svh;display:grid;align-items:center;overflow:hidden;background:#f3c9a4}.end>.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.end:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#fff1d6f2 30%,#fff1d600 72%)}:dir(rtl) .end:before{transform:scaleX(-1)}
-:dir(rtl) .end .who{left:20%!important}.end .who{z-index:2;left:80%;height:62%;bottom:-5%}.end .txt{z-index:3;position:relative;padding:100px clamp(20px,7vw,120px);max-width:860px}.end h2{font-size:clamp(2.1rem,4.2vw,3.7rem)}.end p{margin:12px 0 26px;font-size:1.2rem}
-footer{padding:26px clamp(20px,6vw,110px);display:flex;flex-wrap:wrap;gap:8px 26px;font-size:.95rem}footer a{padding:6px 0}
-dialog{margin:auto;max-width:min(23em,calc(100vw - 40px));padding:30px 32px 26px;text-align:center;color:var(--ink);background:#fbf6e9;border:2px solid #4a4150;border-radius:18px}dialog::backdrop{background:#14264fb8}dialog b{font-size:1.35rem;line-height:1.35}dialog p{margin:10px 0 20px}dialog button{font:700 1.05rem 'Gowun Batang',serif;min-height:48px;padding:0 30px;color:#fff;background:var(--green);border:0;border-radius:12px;cursor:pointer}
+img{display:block;max-width:none}a{color:inherit}
+h1,h2{font-weight:700;line-height:1.28;text-wrap:balance;letter-spacing:-.015em}:lang(ar) :is(h1,h2),:lang(hi) :is(h1,h2),:lang(th) :is(h1,h2){letter-spacing:0;line-height:1.45}
+:focus-visible{outline:3px solid #ffd98a;outline-offset:3px;border-radius:6px}
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:14px;height:64px;padding:0 clamp(16px,4vw,48px)}
+.name{font-size:1.25rem;font-weight:700;margin-inline-end:auto;display:flex;flex:none;align-items:center;gap:10px;white-space:nowrap}.name img{border-radius:9px}
+.lang{font:inherit;font-size:.96rem;color:inherit;background:#14264fa8;border:1.5px solid #ffffffb0;border-radius:10px;height:42px;padding:0 8px;max-width:11em}.lang option{color:var(--ink);background:#fff}
+.get{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:60px;text-align:center;text-decoration:none;font:700 1.06rem/1.25 'Gowun Batang',serif;background:var(--red);color:#fff;padding:10px 22px;border:0;border-radius:12px;cursor:pointer;transition:scale .5s var(--e),background .2s}
+.get:hover{background:#9d3825;scale:1.03}.get:active{scale:.95}.get svg{flex:none;background:#fff;border-radius:50%;padding:5px;width:32px;height:32px}
+.bar .get{min-height:42px;padding:4px 16px 4px 8px;font-size:.96rem;white-space:nowrap}.bar .get svg{width:28px;height:28px}.bar .get.ios{padding:4px 16px}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.sky{position:absolute;inset:0 -14% 0;width:128%;height:100%;object-fit:cover;object-position:50% 42%;will-change:transform}
+.dawn{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .9s cubic-bezier(.6,0,.2,1)}.last .dawn{clip-path:inset(0)}
+.shade{position:absolute;inset:0;background:linear-gradient(100deg,#0c1c44ee 34%,#0c1c4455 72%)}:dir(rtl) .shade{transform:scaleX(-1)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.t{position:absolute;z-index:6;top:var(--top);inset-inline-start:clamp(20px,6vw,100px);width:41vw;max-width:690px;visibility:hidden}
+.t>*{opacity:0;translate:0 70px;transition:translate .24s cubic-bezier(.5,0,.9,.4),opacity .2s,visibility 0s .24s}.t.up>*{translate:0 -60px}
+.t.on{visibility:visible}.t.on>*{opacity:1;translate:0 0;transition:translate 1s var(--e),opacity .25s;transition-delay:.2s}.t.on>:nth-child(2){transition-delay:.27s}.t.on>:nth-child(n+3){transition-delay:.34s}
+.t.gone{visibility:visible}
+h1,h2{font-size:clamp(2rem,min(3.5vw,6.4svh),3.7rem)}.t p{margin-top:16px;font-size:clamp(1.05rem,1.35vw,1.3rem);max-width:31em;color:#eaf0ff}.t .meta{margin-top:10px;font-size:1.02rem;color:#ffd98a}
+.buy{position:absolute;z-index:6;top:0;inset-inline-start:clamp(20px,6vw,100px);transition:opacity .25s;will-change:transform}.buy.off{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.stores{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;width:max-content;max-width:41vw}.buy small{display:block;margin-top:10px;font-size:.95rem;color:#dbe4fb}
+.list{display:grid;gap:9px;margin-top:22px;max-width:520px}
+.list button{font:700 1.04rem/1.4 'Gowun Batang',serif;text-align:start;min-height:52px;width:100%;color:var(--ink);background:var(--paper);border:2px solid #0b1230;border-radius:12px;padding:9px 18px;cursor:pointer;transition:background .3s,color .3s,translate .6s var(--e)}
+.list button:hover{background:#f4e4c4}.list button[aria-pressed=true]{background:var(--green);border-color:#ffd98a;color:#fff;translate:12px 0}:dir(rtl) .list button[aria-pressed=true]{translate:-12px 0}
+.list span{display:none;font-weight:400;font-size:.98rem;line-height:1.55;margin-top:3px}.list [aria-pressed=true] span{display:block}.list b{display:block}
+.show{position:absolute;z-index:3;bottom:var(--rail);height:var(--c);width:calc(var(--c)*.94);inset-inline-start:49vw;transform-origin:50% 100%;will-change:transform}
+.card{position:absolute;z-index:2;inset-block:0;inset-inline-start:0;aspect-ratio:720/1165;border-radius:26px;border:7px solid #0b1230;background:#0b1230;box-shadow:0 22px 50px #0009;transform-origin:50% 100%;will-change:transform}
+.win{position:absolute;inset:0;overflow:hidden;border-radius:19px;background:#0b1230}
+.pane{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform;background:#23345f}.pane>img,.pic,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic img{scale:1.07}
+.who{position:absolute;bottom:1%;height:92%;width:0;transform-origin:50% 100%;animation:breath 4.6s ease-in-out infinite}.who+.who{animation-delay:-2s}@keyframes breath{50%{transform:scaleY(1.014)}}
+.who img{position:absolute;bottom:0;left:0;width:auto;transform-origin:50% 100%;transform:translateX(-50%);translate:0 26%;scale:1 .72;transition:translate .2s,scale .2s}.who.flip img{transform:translateX(-50%) scaleX(-1)}
+.on>.who img{translate:0 0;scale:1;transition:translate .95s var(--e) .22s,scale .95s var(--e) .22s}.on>.who+.who img{transition-delay:.34s}.on>.who+.who+.who img{transition-delay:.44s}
+.box{position:absolute;z-index:3;inset:auto 4% 3%;color:var(--ink);background:var(--paper);border:2px solid #4a4150;border-radius:14px;padding:11px 15px;font-size:.98rem;line-height:1.55;min-height:6.4em}.box b{color:var(--red);display:block}
+.girl{position:absolute;z-index:1;bottom:-3%;height:calc(var(--c)*1.27);width:calc(var(--c)*1.62);inset-inline-start:calc(var(--c)*.618 + var(--c)*var(--out) - var(--c)*.81);pointer-events:none;overflow:hidden}:dir(rtl) .girl{transform:scaleX(-1)}
+.girl canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.girl.live canvas{opacity:1}.girl img{position:absolute;left:50%;top:26%;height:138%;translate:-50% 0}.girl.live img{display:none}
+.sill{position:absolute;z-index:4;inset:auto 0 0;height:var(--rail);background:linear-gradient(#0b1230,#0b1230) 0 0/100% 3px no-repeat,linear-gradient(#9a6b45,#7b5032) 0 3px/100% 2.4svh no-repeat,linear-gradient(#0b1230,#0b1230) 0 calc(2.4svh + 3px)/100% 3px no-repeat,repeating-linear-gradient(90deg,#1c4730 0 86px,#143824 86px 90px)}
+.sill:before{content:"";position:absolute;inset:calc(2.4svh + 6px) 0 auto;height:2.2svh;background:linear-gradient(#0b123080,#0b123000)}
+.ties{position:absolute;inset:auto 0 0;height:4.4svh;background:linear-gradient(#cdd6ea,#8b97b3) 0 0/100% 5px no-repeat,repeating-linear-gradient(90deg,#8d6f56 0 26px,#2a2430 26px 64px)}
+.train{position:absolute;bottom:4.1svh;left:0;display:flex;align-items:flex-end;transform-origin:50% 100%;will-change:transform}.train img{height:12.4svh;width:auto}.eng{transform:scaleX(-1)}
+.sign{position:relative}.sign span{position:absolute;left:18%;right:20%;top:34%;height:33%;display:grid;place-items:center;font-weight:700;font-size:clamp(.8rem,2.1svh,1.2rem);line-height:1;color:var(--green);white-space:nowrap}
+.dots{position:absolute;z-index:7;inset-inline-end:clamp(8px,1.4vw,22px);top:50%;translate:0 -62%;display:grid;justify-items:center}
+.dots button{width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.dots i{width:9px;height:9px;border-radius:9px;background:#ffffff9c;transition:height .6s var(--e),background .2s}.dots [aria-current] i{height:24px;background:#ffd98a}
+#next{position:absolute;z-index:7;inset-inline-start:clamp(20px,6vw,100px);bottom:calc(var(--rail) + 22px);width:52px;height:52px;border:2px solid #fff;border-radius:50%;background:#0c1c44c9;color:#fff;cursor:pointer;display:none;place-items:center;animation:nod 1.6s var(--e) infinite}.first #next{display:grid}@keyframes nod{0%,100%{transform:translateY(0)}35%{transform:translateY(-12px)}}
+.foot{position:absolute;z-index:8;inset:auto 0 0;padding:0 16px .5svh;display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;font-size:.88rem;line-height:1.5;visibility:hidden;background:#0b1230e6}.last .foot{visibility:visible}.foot a{padding:5px 0}
+dialog{margin:auto;max-width:min(23em,calc(100vw - 40px));padding:30px 32px 26px;text-align:center;color:var(--ink);background:var(--paper);border:2px solid #4a4150;border-radius:18px}dialog::backdrop{background:#14264fb8}dialog b{font-size:1.35rem;line-height:1.35}dialog p{margin:10px 0 20px}dialog button{font:700 1.05rem 'Gowun Batang',serif;min-height:48px;padding:0 30px;color:#fff;background:var(--green);border:0;border-radius:12px;cursor:pointer}
 @media(max-width:820px){
- .bar{gap:8px;height:58px}.name{font-size:1.1rem;gap:7px}.name img{width:30px;height:30px}.name{flex:none}.lang{flex:0 1 7.2em;min-width:0;font-size:.92rem;padding:0 4px}.bar .get{flex:none}.bar .get{padding:4px 11px;font-size:.92rem}.bar .get svg{display:none}
- .hero{grid-template-columns:1fr;padding:78px 20px 0;gap:26px;align-content:start}.hero h1{font-size:clamp(1.75rem,7.6vw,2.5rem)}.hero p{margin:10px 0 18px;font-size:1.03rem;line-height:1.6}.hero:after{background:linear-gradient(#0c1c44eb 50%,#0c1c4455)}
- .stores{display:grid;grid-auto-flow:row;gap:9px}.get{min-height:54px}
- .show{height:470px;margin-bottom:-60px;padding-inline-start:18%}.show .who{left:13%;height:60%;bottom:12%}
- .stop{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 13.6rem;gap:14px;padding:72px 20px 17vh;align-items:start}.say h2{font-size:clamp(1.6rem,7vw,2.1rem)}.hook{margin:6px 0;font-size:1.03rem;line-height:1.6}.rail{height:16vh}.train img{height:clamp(50px,8.4vh,72px)}.sign span{font-size:.86rem}
- .ask{grid-template-columns:minmax(0,1fr);gap:14px}.ask>div:first-child{display:contents}.play{height:44vh;min-height:350px}#asks{order:2;gap:7px;margin:0}#asks button{min-height:48px;padding:7px 14px;font-size:.98rem;line-height:1.3}.box{padding:11px 15px;min-height:0;font-size:.98rem;line-height:1.5}
- .shots{grid-template-columns:1fr;max-width:340px;margin-inline:auto}
- .end{align-items:start}.end:before,:dir(rtl) .end:before{background:linear-gradient(#fff1d6f2 45%,#fff1d600 75%)}.end .who{height:42%;left:74%}.end .txt{padding:90px 20px 340px}
+ :root{--rail:15svh;--top:66px;--out:.13}
+ .bar{gap:8px;height:58px}.name{font-size:1.1rem;gap:7px}.name img{width:30px;height:30px}.lang{flex:0 1 7.2em;min-width:0;font-size:.92rem;padding:0 4px}.bar .get{flex:none;padding:4px 11px;font-size:.92rem}.bar .get svg{display:none}
+ .shade,:dir(rtl) .shade{transform:none;background:linear-gradient(#0c1c44ee 44%,#0c1c4430)}
+ .t{inset-inline:20px 34px;width:auto}h1,h2{font-size:clamp(1.5rem,min(7.2vw,4svh),2.3rem)}.t p{margin-top:8px;font-size:clamp(.95rem,2.05svh,1.06rem);line-height:1.5}.t .meta{margin-top:4px;font-size:.96rem}
+ .buy{inset-inline:20px}.stores{width:auto;max-width:none;gap:9px}.stores .get{min-height:52px;padding:6px 8px;font-size:.95rem;gap:8px}.stores .get svg{width:26px;height:26px;padding:4px}.buy small{margin-top:5px;font-size:.88rem}
+ .list{gap:6px;margin-top:10px}.list button{min-height:44px;padding:6px 14px;font-size:.96rem;line-height:1.3}.list span{font-size:.9rem;line-height:1.45}
+ .show{inset-inline-start:calc(50% - var(--c)*.47)}.box{font-size:1.1rem}
+ .dots{inset-inline-end:0;translate:0 -50%}.dots button{width:26px;height:24px}.dots i{width:7px;height:7px}
+ #next{inset-inline:auto 14px;bottom:calc(var(--rail) + 10px);width:46px;height:46px}
+ .train img{height:9.4svh}.foot{font-size:.8rem;gap:0 14px;padding-bottom:2px}
 }
+@media(max-width:820px) and (max-height:700px){:root{--top:60px}.list{gap:4px;margin-top:6px}.list button{min-height:36px;padding:3px 12px;font-size:.88rem;line-height:1.25}.list span{font-size:.84rem;line-height:1.35}.stores .get{min-height:46px}}
+@media(min-width:821px) and (max-height:560px){:root{--top:60px}h1,h2{font-size:1.45rem}.t p{margin-top:6px;font-size:.92rem;line-height:1.45}.t .meta{margin-top:2px;font-size:.88rem}.list{gap:4px;margin-top:6px}.list button{min-height:32px;padding:3px 12px;font-size:.86rem;line-height:1.25}.list span{font-size:.8rem;line-height:1.35}.stores .get{min-height:44px;padding:4px 14px;font-size:.92rem}.buy small{display:none}.box{font-size:.62rem;padding:5px 8px}#next{display:none!important}.dots button{height:19px}.foot{font-size:.76rem}}
 @media(max-width:380px){.name img{display:none}}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important}.rise{opacity:1;translate:0 0}.ride{height:auto}.stage{position:static;height:auto}.stop{position:relative;visibility:visible;height:100svh;padding-bottom:40px}.rail{display:none}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="bar" id="bar"><span class="name"><img src="img/icon.webp" width="38" height="38" alt=""><span data-en="Inkrail">잉크레일</span></span><select id="lang" class="lang" aria-label="Language, 언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="es" lang="es">Español</option><option value="pt-BR" lang="pt-BR">Português (BR)</option><option value="id" lang="id">Bahasa Indonesia</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="tr" lang="tr">Türkçe</option><option value="vi" lang="vi">Tiếng Việt</option><option value="th" lang="th">ไทย</option><option value="hi" lang="hi">हिन्दी</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="fil" lang="fil">Filipino</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="pl" lang="pl">Polski</option><option value="nl" lang="nl">Nederlands</option><option value="ro" lang="ro">Română</option><option value="cs" lang="cs">Čeština</option><option value="hu" lang="hu">Magyar</option><option value="el" lang="el">Ελληνικά</option><option value="sv" lang="sv">Svenska</option><option value="da" lang="da">Dansk</option><option value="no" lang="no">Norsk</option><option value="fi" lang="fi">Suomi</option><option value="ar" lang="ar">العربية</option></select><a class="get" data-store="com.emojigamehub.app" href="https://play.google.com/store/apps/details?id=com.emojigamehub.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get the app">앱 받기</span></a></header>
-<main>
- <section class="hero"><img class="sky" src="img/bg-empty-seat-snowfield.webp" alt="" fetchpriority="high"><canvas id="snow" aria-hidden="true"></canvas>
-  <div class="txt"><h1 data-en="Watercolor stories that end the way you ask">묻는 말에 따라<br>결말이 바뀌는 수채화 이야기</h1><p data-en="A story app where you choose what to say. Your choice changes how people react and how it ends. Seven short stories, 38 endings.">읽으면서 할 말을 고르는 이야기 앱입니다. 고른 말에 따라 인물의 반응과 결말이 달라집니다. 단편 일곱 편, 결말 서른여덟 개.</p><div class="stores"><a class="get" data-store="com.emojigamehub.app" href="https://play.google.com/store/apps/details?id=com.emojigamehub.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get it on Google Play">Google Play에서 받기</span></a></div><small data-en="Android. Free, with ads.">안드로이드용. 무료이며 광고가 있습니다.</small></div>
-  <div class="show"><div class="phone swap" data-ms="3600"><img class="on" data-shot="img/s-choice_ten-" src="img/s-choice_ten-ko.webp" alt="이야기 장면 화면" data-en-alt="Story scene screen"><img data-shot="img/s-scene_seol-" src="img/s-scene_seol-ko.webp" alt=""><img data-shot="img/s-endings-" src="img/s-endings-ko.webp" alt=""></div><div class="who"><img src="img/p-haru-wave.webp" alt="" loading="lazy" style="height:93.9%"><img src="img/p-haru-think.webp" alt="" loading="lazy" style="height:93.7%"><img src="img/p-haru-point.webp" alt="" loading="lazy" style="height:94.0%"><img src="img/p-haru-cheer.webp" alt="" loading="lazy" style="height:97.5%"></div></div></section>
- <section class="ride" id="ride"><div class="stage">
-   <article class="stop"><div class="paint"><div class="pic"><img src="img/bg-empty-seat-platform.webp" alt="" width="1080" height="1920" style="object-position:50% 70%"></div><div class="who flip" style="left:30%"><img src="img/p-seol-side.webp" alt="" loading="lazy" style="height:81.6%"><img src="img/p-seol-plead.webp" alt="" loading="lazy" style="height:81.4%"></div><div class="who" style="left:70%"><img src="img/p-haru-think.webp" alt="" loading="lazy" style="height:82.5%"><img src="img/p-haru-point.webp" alt="" loading="lazy" style="height:82.7%"></div></div>
-    <div class="say"><h2 data-en="The Empty Seat">빈자리 하나</h2><p class="hook" data-en="A pale passenger boards the last train every night. Nobody has ever seen her get off.">매일 막차를 타는 하얀 손님.<br>그런데 내리는 걸 본 사람이 없습니다.</p><p class="meta" data-en="15 minutes, 5 endings">15분, 결말 5개</p></div></article>
-   <article class="stop"><div class="paint"><div class="pic"><img src="img/bg-forty-years-outside.webp" alt="" width="1080" height="1920" style="object-position:50% 62%"></div><div class="who" style="left:30%"><img src="img/p-sunok-give.webp" alt="" loading="lazy" style="height:82.7%"><img src="img/p-sunok-wave.webp" alt="" loading="lazy" style="height:82.2%"></div><div class="who flip" style="left:68%"><img src="img/p-mina-stand.webp" alt="" loading="lazy" style="height:65.1%"></div></div>
-    <div class="say"><h2 data-en="Forty Years,<br>One Bowl">사십 년째 한 그릇</h2><p class="hook" data-en="On a rainy night the daughter who left <br>comes home ten years old.">비 오는 밤 국숫집에,<br>집을 나간 딸이 열 살의 모습으로 돌아옵니다.</p><p class="meta" data-en="17 minutes, 5 endings">17분, 결말 5개</p></div></article>
-   <article class="stop"><div class="paint"><div class="pic"><img src="img/bg-rent-demon-alley.webp" alt="" width="1080" height="1920" style="object-position:50% 60%"></div><div class="who" style="left:32%"><img src="img/p-bel-hips.webp" alt="" loading="lazy" style="height:88.2%"><img src="img/p-bel-think.webp" alt="" loading="lazy" style="height:89.0%"><img src="img/p-bel-crossed.webp" alt="" loading="lazy" style="height:88.3%"></div><div class="who flip" style="left:68%"><img src="img/p-kang-give.webp" alt="" loading="lazy" style="height:81.6%"><img src="img/p-kang-stand.webp" alt="" loading="lazy" style="height:81.6%"></div></div>
-    <div class="say"><h2 data-en="The Demon Lord<br>Pays Rent">월세 내는 마왕</h2><p class="hook" data-en="He had no deposit, <br>so he pawned his soul.">보증금이 없는 마왕이<br>집주인에게 영혼을 맡깁니다.</p><p class="meta" data-en="17 minutes, 5 endings">17분, 결말 5개</p></div></article>
-   <article class="stop"><div class="paint"><div class="pic"><img src="img/bg-salt-bread-street.webp" alt="" width="1080" height="1920" style="object-position:50% 55%"></div><div class="who" style="left:34%"><img src="img/p-sodam-shock.webp" alt="" loading="lazy" style="height:79.0%"><img src="img/p-sodam-point.webp" alt="" loading="lazy" style="height:79.7%"><img src="img/p-sodam-give.webp" alt="" loading="lazy" style="height:79.9%"></div><div class="who" style="left:76%"><img src="img/p-fox.webp" alt="" loading="lazy" style="height:37.3%"></div></div>
-    <div class="say"><h2 data-en="A Salt-Bread<br>Kind of Face">소금빵이 필요한 얼굴</h2><p class="hook" data-en="One roll is missing. <br>Four people confess.">빵 한 개가 사라졌는데<br>범인이라고 나선 사람이 넷입니다.</p><p class="meta" data-en="17 minutes, 6 endings">17분, 결말 6개</p></div></article>
-   <article class="stop"><div class="paint"><div class="pic"><img src="img/bg-last-letter-fork.webp" alt="" width="1080" height="1920" style="object-position:50% 70%"></div><div class="who" style="left:50%"><img src="img/p-kai-run.webp" alt="" loading="lazy" style="height:78.8%"><img src="img/p-kai-give.webp" alt="" loading="lazy" style="height:87.2%"><img src="img/p-kai-hide.webp" alt="" loading="lazy" style="height:87.1%"></div></div>
-    <div class="say"><h2 data-en="The Letter He<br>Never Delivered">못 전한 편지 한 통</h2><p class="hook" data-en="Ten years late, one letter. <br>The courier wrote it himself.">배달부가 십 년째 전하지 못한 편지.<br>보낸 사람은 자기 자신입니다.</p><p class="meta" data-en="17 minutes, 6 endings">17분, 결말 6개</p></div></article>
-   <article class="stop"><div class="paint"><div class="pic"><img src="img/bg-third-wish-shop.webp" alt="" width="1080" height="1920" style="object-position:50% 40%"></div><div class="who" style="left:33%"><img src="img/p-mona-cheer.webp" alt="" loading="lazy" style="height:85.8%"><img src="img/p-mona-point.webp" alt="" loading="lazy" style="height:86.1%"></div><div class="who flip" style="left:70%"><img src="img/p-jiu-stand.webp" alt="" loading="lazy" style="height:75.3%"><img src="img/p-jiu-crossed.webp" alt="" loading="lazy" style="height:75.2%"></div></div>
-    <div class="say"><h2 data-en="The Third Wish<br>Is a Refund">세 번째 소원은 환불</h2><p class="hook" data-en="A strange customer visits <br>a trainee witch’s wish shop.">견습 마녀의 소원 가게에<br>이상한 손님이 옵니다.</p><p class="meta" data-en="17 minutes, 5 endings">17분, 결말 5개</p></div></article>
-   <article class="stop"><div class="paint"><div class="pic"><img src="img/bg-fourth-pot-roof.webp" alt="" width="1080" height="1920" style="object-position:50% 45%"></div><div class="who" style="left:32%"><img src="img/p-leo-hips.webp" alt="" loading="lazy" style="height:85.6%"><img src="img/p-leo-point.webp" alt="" loading="lazy" style="height:86.4%"><img src="img/p-leo-stand.webp" alt="" loading="lazy" style="height:86.2%"></div><div class="who flip" style="left:70%"><img src="img/p-cloud-stand.webp" alt="" loading="lazy" style="height:78.3%"></div></div>
-    <div class="say"><h2 data-en="The Fourth<br>Pot">네 번째 화분</h2><p class="hook" data-en="Overnight a vine reached the sky. <br>The old hero must climb again.">하룻밤 새 하늘까지 자란 덩굴.<br>노래 속 영웅이 다시 올라가야 합니다.</p><p class="meta" data-en="19 minutes, 6 endings">19분, 결말 6개</p></div></article>
-   <div class="rail" id="rail" aria-hidden="true" dir="ltr"><div class="ties"></div><div class="train" id="train"><img src="img/lobby-train.webp" alt=""><div class="sign"><img class="eng" src="img/train-engine.webp" alt=""><span id="sign">1 / 7</span></div></div></div>
- </div></section>
- <section class="ask"><div><h2 data-en="Ask something else and the scene changes">무엇을 묻느냐에 따라<br>장면이 바뀝니다</h2><div id="asks"></div></div>
-  <div class="play" id="play"><div class="box"><div id="line"></div></div></div></section>
- <section class="book"><div><h2 class="rise" data-en="Lights down, phone in hand">불 끄고, 누워서 읽습니다</h2><div class="shots">
-  <figure class="rise"><img data-shot="img/s-endings-" src="img/s-endings-ko.webp" alt="" width="720" height="1165" loading="lazy"><figcaption><b data-en="38 endings, not one painted yet">결말 서른여덟 개, 아직 한 장도 안 그려졌습니다</b><span data-en="An ending gets its picture when you reach it. Ask something else next time and another shadow fills in.">결말에 닿으면 그 장면이 그림이 됩니다. 다음에 다른 걸 물으면 다른 그림자가 채워집니다.</span></figcaption></figure>
-  <figure class="rise"><img data-shot="img/s-people-" src="img/s-people-ko.webp" alt="" width="720" height="1165" loading="lazy"><figcaption><b data-en="They breathe and mumble">숨 쉬고 웅얼거립니다</b><span data-en="Characters blink, change their look and murmur as they talk.">말할 때 눈을 깜빡이고 표정을 바꾸고 웅얼거립니다.</span></figcaption></figure>
-  <figure class="rise"><img data-shot="img/s-warmup-" src="img/s-warmup-ko.webp" alt="" width="720" height="1165" loading="lazy"><figcaption><b data-en="Puzzles before the show">읽기 전 몸풀기 퍼즐</b><span data-en="Nonogram, Tower of Hanoi, Make 24, Whodunit and more.">노노그램, 하노이 탑, 24 만들기, 범인 찾기 같은 퍼즐이 있습니다.</span></figcaption></figure></div></div></section>
- <section class="end"><img class="sky" src="img/bg-empty-seat-dawn.webp" alt="" loading="lazy"><div class="who"><img src="img/p-haru-wave.webp" alt="" loading="lazy" style="height:93.9%"><img src="img/p-haru-cheer.webp" alt="" loading="lazy" style="height:97.5%"></div><div class="txt"><h2 data-en="They’re all waiting for you">모두 기다리고 있습니다</h2><p data-en="Seven stories are open now.">지금 일곱 편이 열려 있습니다.</p><div class="stores"><a class="get" data-store="com.emojigamehub.app" href="https://play.google.com/store/apps/details?id=com.emojigamehub.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get it on Google Play">Google Play에서 받기</span></a></div><small data-en="Android. Free, with ads.">안드로이드용. 무료이며 광고가 있습니다.</small></div></section>
+<main id="stage" class="first">
+ <img class="sky" src="img/bg-empty-seat-snowfield.webp" alt="" fetchpriority="high"><div class="dawn"><img class="sky" src="img/bg-empty-seat-dawn.webp" alt=""></div><div class="shade"></div><canvas id="snow" aria-hidden="true"></canvas>
+ <section class="t on"><h1 data-en="Watercolor stories that end the way you ask">묻는 말에 따라<br>결말이 바뀌는 수채화 이야기</h1><p data-en="A story app where you choose what to say. Your choice changes how people react and how it ends. Seven short stories, 38 endings.">읽으면서 할 말을 고르는 이야기 앱입니다. 고른 말에 따라 인물의 반응과 결말이 달라집니다. 단편 일곱 편, 결말 서른여덟 개.</p></section>
+ <section class="t"><h2 data-en="The Empty Seat">빈자리 하나</h2><p class="hook" data-en="A pale passenger boards the last train every night. Nobody has ever seen her get off.">매일 막차를 타는 하얀 손님.<br>그런데 내리는 걸 본 사람이 없습니다.</p><p class="meta" data-en="15 minutes, 5 endings">15분, 결말 5개</p></section>
+ <section class="t"><h2 data-en="Forty Years,<br>One Bowl">사십 년째 한 그릇</h2><p class="hook" data-en="On a rainy night the daughter who left <br>comes home ten years old.">비 오는 밤 국숫집에,<br>집을 나간 딸이 열 살의 모습으로 돌아옵니다.</p><p class="meta" data-en="17 minutes, 5 endings">17분, 결말 5개</p></section>
+ <section class="t"><h2 data-en="The Demon Lord<br>Pays Rent">월세 내는 마왕</h2><p class="hook" data-en="He had no deposit, <br>so he pawned his soul.">보증금이 없는 마왕이<br>집주인에게 영혼을 맡깁니다.</p><p class="meta" data-en="17 minutes, 5 endings">17분, 결말 5개</p></section>
+ <section class="t"><h2 data-en="A Salt-Bread<br>Kind of Face">소금빵이 필요한 얼굴</h2><p class="hook" data-en="One roll is missing. <br>Four people confess.">빵 한 개가 사라졌는데<br>범인이라고 나선 사람이 넷입니다.</p><p class="meta" data-en="17 minutes, 6 endings">17분, 결말 6개</p></section>
+ <section class="t"><h2 data-en="The Letter He<br>Never Delivered">못 전한 편지 한 통</h2><p class="hook" data-en="Ten years late, one letter. <br>The courier wrote it himself.">배달부가 십 년째 전하지 못한 편지.<br>보낸 사람은 자기 자신입니다.</p><p class="meta" data-en="17 minutes, 6 endings">17분, 결말 6개</p></section>
+ <section class="t"><h2 data-en="The Third Wish<br>Is a Refund">세 번째 소원은 환불</h2><p class="hook" data-en="A strange customer visits <br>a trainee witch’s wish shop.">견습 마녀의 소원 가게에<br>이상한 손님이 옵니다.</p><p class="meta" data-en="17 minutes, 5 endings">17분, 결말 5개</p></section>
+ <section class="t"><h2 data-en="The Fourth<br>Pot">네 번째 화분</h2><p class="hook" data-en="Overnight a vine reached the sky. <br>The old hero must climb again.">하룻밤 새 하늘까지 자란 덩굴.<br>노래 속 영웅이 다시 올라가야 합니다.</p><p class="meta" data-en="19 minutes, 6 endings">19분, 결말 6개</p></section>
+ <section class="t"><h2 data-en="Ask something else and the scene changes">무엇을 묻느냐에 따라<br>장면이 바뀝니다</h2><div class="list" id="asks"></div></section>
+ <section class="t"><h2 data-en="Lights down, phone in hand">불 끄고, 누워서 읽습니다</h2><div class="list" id="books"><button type="button"><b data-en="38 endings, not one painted yet">결말 서른여덟 개, 아직 한 장도 안 그려졌습니다</b><span data-en="An ending gets its picture when you reach it. Ask something else next time and another shadow fills in.">결말에 닿으면 그 장면이 그림이 됩니다. 다음에 다른 걸 물으면 다른 그림자가 채워집니다.</span></button><button type="button"><b data-en="They breathe and mumble">숨 쉬고 웅얼거립니다</b><span data-en="Characters blink, change their look and murmur as they talk.">말할 때 눈을 깜빡이고 표정을 바꾸고 웅얼거립니다.</span></button><button type="button"><b data-en="Puzzles before the show">읽기 전 몸풀기 퍼즐</b><span data-en="Nonogram, Tower of Hanoi, Make 24, Whodunit and more.">노노그램, 하노이 탑, 24 만들기, 범인 찾기 같은 퍼즐이 있습니다.</span></button></div></section>
+ <section class="t"><h2 data-en="They’re all waiting for you">모두 기다리고 있습니다</h2><p data-en="Seven stories are open now.">지금 일곱 편이 열려 있습니다.</p></section>
+ <div class="buy" id="buy"><div class="stores"><a class="get" data-store="com.emojigamehub.app" href="https://play.google.com/store/apps/details?id=com.emojigamehub.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34a853" d="M4 2.6v18.8l9.6-9.4z"/><path fill="#4285f4" d="M4 2.6 13.6 12l3-3L5.300 2.300C4.700 2 4 2.100 4 2.600z"/><path fill="#ea4335" d="M4 21.400c0 .5.700.600 1.300.300L16.600 15l-3-3z"/><path fill="#fbbc04" d="m16.600 9-3 3 3 3 3.900-2.200c.700-.4.700-1.200 0-1.600z"/></svg><span data-en="Get it on Google Play">Google Play에서 받기</span></a></div><small data-en="Android. Free, with ads.">안드로이드용. 무료이며 광고가 있습니다.</small></div>
+ <div class="show" id="show">
+  <div class="girl" id="girl"><img src="img/p-haru-wave.webp" alt=""><canvas id="haru" aria-hidden="true"></canvas></div>
+  <div class="card" id="card"><div class="win" id="win">
+   <div class="pane" id="shots"><div class="pane"><img data-shot="img/s-choice_ten-" src="img/s-choice_ten-ko.webp" alt="이야기 장면 화면" data-en-alt="Story scene screen"></div><div class="pane"><img data-shot="img/s-scene_seol-" src="img/s-scene_seol-ko.webp" alt=""></div><div class="pane"><img data-shot="img/s-endings-" src="img/s-endings-ko.webp" alt=""></div></div>
+   <div class="pane story"><div class="pic"><img src="img/bg-empty-seat-platform.webp" alt="" width="1080" height="1920" style="object-position:50% 70%"></div><div class="who flip" style="left:30%"><img src="img/p-seol-side.webp" alt="" loading="lazy" style="height:81.6%"></div><div class="who" style="left:70%"><img src="img/p-haru-think.webp" alt="" loading="lazy" style="height:82.5%"></div></div>
+   <div class="pane story"><div class="pic"><img src="img/bg-forty-years-outside.webp" alt="" width="1080" height="1920" style="object-position:50% 62%"></div><div class="who" style="left:30%"><img src="img/p-sunok-give.webp" alt="" loading="lazy" style="height:82.7%"></div><div class="who flip" style="left:68%"><img src="img/p-mina-stand.webp" alt="" loading="lazy" style="height:65.1%"></div></div>
+   <div class="pane story"><div class="pic"><img src="img/bg-rent-demon-alley.webp" alt="" width="1080" height="1920" style="object-position:50% 60%"></div><div class="who" style="left:32%"><img src="img/p-bel-hips.webp" alt="" loading="lazy" style="height:88.2%"></div><div class="who flip" style="left:68%"><img src="img/p-kang-give.webp" alt="" loading="lazy" style="height:81.6%"></div></div>
+   <div class="pane story"><div class="pic"><img src="img/bg-salt-bread-street.webp" alt="" width="1080" height="1920" style="object-position:50% 55%"></div><div class="who" style="left:34%"><img src="img/p-sodam-shock.webp" alt="" loading="lazy" style="height:79.0%"></div><div class="who" style="left:76%"><img src="img/p-fox.webp" alt="" loading="lazy" style="height:37.3%"></div></div>
+   <div class="pane story"><div class="pic"><img src="img/bg-last-letter-fork.webp" alt="" width="1080" height="1920" style="object-position:50% 70%"></div><div class="who" style="left:50%"><img src="img/p-kai-run.webp" alt="" loading="lazy" style="height:78.8%"></div></div>
+   <div class="pane story"><div class="pic"><img src="img/bg-third-wish-shop.webp" alt="" width="1080" height="1920" style="object-position:50% 40%"></div><div class="who" style="left:33%"><img src="img/p-mona-cheer.webp" alt="" loading="lazy" style="height:85.8%"></div><div class="who flip" style="left:70%"><img src="img/p-jiu-stand.webp" alt="" loading="lazy" style="height:75.3%"></div></div>
+   <div class="pane story"><div class="pic"><img src="img/bg-fourth-pot-roof.webp" alt="" width="1080" height="1920" style="object-position:50% 45%"></div><div class="who" style="left:32%"><img src="img/p-leo-hips.webp" alt="" loading="lazy" style="height:85.6%"></div><div class="who flip" style="left:70%"><img src="img/p-cloud-stand.webp" alt="" loading="lazy" style="height:78.3%"></div></div>
+   <div class="pane" id="play"><div class="cuts"></div><div class="box" id="line"></div></div>
+   <div class="pane" id="album"><div class="pane"><img data-shot="img/s-endings-" src="img/s-endings-ko.webp" alt=""></div><div class="pane"><img data-shot="img/s-people-" src="img/s-people-ko.webp" alt=""></div><div class="pane"><img data-shot="img/s-warmup-" src="img/s-warmup-ko.webp" alt=""></div></div>
+   <div class="pane"><div class="pic"><img src="img/bg-empty-seat-dawn.webp" alt="" loading="lazy"></div><div class="who" style="left:22%;z-index:1"><img src="img/p-bel-hips.webp" alt="" loading="lazy" style="height:74%"></div><div class="who" style="left:80%;z-index:1"><img src="img/p-leo-hips.webp" alt="" loading="lazy" style="height:72%"></div><div class="who flip" style="left:52%;z-index:1"><img src="img/p-seol-side.webp" alt="" loading="lazy" style="height:68%"></div><div class="who" style="left:36%;z-index:2"><img src="img/p-sunok-wave.webp" alt="" loading="lazy" style="height:62%"></div><div class="who" style="left:68%;z-index:2"><img src="img/p-mona-cheer.webp" alt="" loading="lazy" style="height:62%"></div></div>
+  </div></div>
+ </div>
+ <div class="sill" aria-hidden="true" dir="ltr"><div class="ties"></div><div class="train" id="train"><img src="img/lobby-train.webp" alt=""><div class="sign"><img class="eng" src="img/train-engine.webp" alt=""><span id="sign">1 / 11</span></div></div></div>
+ <div class="dots" id="dots"></div><button id="next" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+ <footer class="foot"><span>© 2026 inkinno</span><a href="https://inkinno.com" data-en="inkinno home">inkinno 홈</a><a href="https://inkinno.com/privacy/inkrail" data-en="Privacy policy">개인정보처리방침</a><a href="mailto:contact@inkinno.com">contact@inkinno.com</a></footer>
 </main>
 <dialog id="soon" aria-labelledby="soon-t"><b id="soon-t" data-en="Coming soon to the App Store">App Store는 준비 중입니다</b><p data-en="We’re getting the iPhone version ready.">아이폰용 앱을 준비하고 있습니다.</p><form method="dialog"><button data-en="Close">닫기</button></form></dialog>
-<footer><span>© 2026 inkinno</span><a href="https://inkinno.com" data-en="inkinno home">inkinno 홈</a><a href="https://inkinno.com/privacy/inkrail" data-en="Privacy policy">개인정보처리방침</a><a href="mailto:contact@inkinno.com">contact@inkinno.com</a></footer>
 <script src="../js/landing.js"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)},all=function(q,r){return [].slice.call((r||document).querySelectorAll(q))},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- // 자세와 앱 화면이 저절로 바뀐다. 새 그림이 다 나타난 뒤에 앞 그림을 지워 비치지 않게 한다
- function cycle(box,ms,late){var im=all('img',box),n=0;im[0].classList.add('on');if(im.length<2||calm)return;setTimeout(function(){setInterval(function(){if(document.hidden)return;var a=im[n];n=(n+1)%im.length;var b=im[n];if(!b.complete||!b.naturalWidth){b.loading='eager';n=(n-1+im.length)%im.length;return}im.forEach(function(x){x.style.zIndex=x===b?2:1});b.classList.add('on');setTimeout(function(){a.classList.remove('on')},650)},ms)},late)}
- all('.who').forEach(function(w,i){cycle(w,3400,i%2*1500)});all('.swap').forEach(function(w){cycle(w,+w.dataset.ms,0)});
- // 스크롤: 화면은 멈춰 있고 그 안의 그림과 글이 번지듯 바뀐다
- var ride=$('ride'),stops=all('.stop'),train=$('train'),sign=$('sign'),N=stops.length-1,cur=-1;
- function smooth(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
- function paint(v){
-  var i=Math.min(Math.floor(v),N-1),f=smooth((v-i-.3)/.45);
-  stops.forEach(function(s,k){
-   var on=k===i&&f<1||k===i+1&&f>0,p=s.firstElementChild,t=s.lastElementChild;s.style.visibility=on?'visible':'hidden';if(!on)return;
-   var inn=k===i+1,m=inn?'linear-gradient(100deg,#000 '+(f*150-50)+'%,transparent '+(f*150)+'%)':'none';
-   p.style.webkitMaskImage=p.style.maskImage=f===1?'none':m;p.style.opacity=inn?1:1-smooth((f-.55)/.45);p.style.transform='scale('+(inn?1.04-.04*f:1)+')';
-   t.style.opacity=inn?smooth((f-.5)/.5):1-smooth(f/.5);t.style.transform='translateY('+(inn?(1-f)*46:-f*46)+'px)';
-  });
-  train.style.transform='translate3d('+(v/N*(innerWidth-train.offsetWidth*.55)-train.offsetWidth*.35)+'px,0,0)';sign.textContent=Math.round(i+f)+1+' / '+(N+1);
- }
- function tick(){
-  $('bar').classList.toggle('on',scrollY>innerHeight*.7);
-  if(!calm){var r=ride.getBoundingClientRect(),v=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))*N;if(cur<0||Math.abs(v-cur)>1.5){cur=v;tick.ok=0}if(Math.abs(v-cur)>.0005||!tick.ok){cur+=(v-cur)*.14;if(Math.abs(v-cur)<.0005)cur=v;paint(cur);tick.ok=1}}
-  requestAnimationFrame(tick);
- }
- addEventListener('resize',function(){tick.ok=0});tick();
- // 눈
- var c=$('snow'),g=c.getContext('2d'),fl=[],vis=true;
- function size(){c.width=c.clientWidth;c.height=c.clientHeight;fl=[];for(var i=0;i<Math.min(150,c.width/8);i++)fl.push([Math.random()*c.width,Math.random()*c.height,.8+Math.random()*2.4,Math.random()*6])}
- function draw(t){g.clearRect(0,0,c.width,c.height);g.fillStyle='#fff';fl.forEach(function(s){g.globalAlpha=.35+s[2]*.2;g.beginPath();g.arc(s[0],s[1],s[2],0,7);g.fill();s[1]+=s[2]*.42;s[0]+=Math.sin(t/1400+s[3])*.35;if(s[1]>c.height+4){s[1]=-4;s[0]=Math.random()*c.width}});if(vis&&!calm)requestAnimationFrame(draw)}
- size();addEventListener('resize',size);new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was)requestAnimationFrame(draw)}).observe(c);requestAnimationFrame(draw);
- var up=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');up.unobserve(x.target)}})},{threshold:.12});all('.rise').forEach(function(x){up.observe(x)});
- // 한 번 누르면 배경, 인물, 대답이 모두 바뀐다. 누르기 전에는 저절로 넘어간다
+ var stage=$('stage'),T_=all('.t'),N=T_.length,cur=0,show=$('show'),card=$('card'),buy=$('buy'),train=$('train'),sign=$('sign'),girl=null,rtl=function(){return document.documentElement.dir==='rtl'};
+ // 용수철 하나: 목표를 살짝 지나쳤다가 돌아온다. 쫀득한 움직임은 모두 여기서 나온다
+ function S(k,z,x){return{x:x||0,v:0,to:x||0,k:k,z:z}}
+ function step(s,dt){if(calm){s.x=s.to;s.v=0;return}for(var d=dt;d>0;d-=.008){var h=Math.min(d,.008);s.v+=(s.k*(s.to-s.x)-2*s.z*Math.sqrt(s.k)*s.v)*h;s.x+=s.v*h}}
+ // 기차 창밖처럼 옆으로 이어지는 칸들. 칸 사이에는 창틀이 지나간다
+ function Track(box,loop){var p=[].slice.call(box.children),s=S(58,.62),me={s:s,n:p.length,at:0,go:function(i){me.at=loop?((i%p.length)+p.length)%p.length:i;s.to=i;p.forEach(function(e,k){e.classList.toggle('on',k===me.at)})},
+  draw:function(dt,off){step(s,dt);var x=s.x+(off||0),dir=rtl()?-1:1;p.forEach(function(e,k){var d=k-x;if(loop)d-=Math.round(d/p.length)*p.length;var on=Math.abs(d)<1.06;e.style.visibility=on?'inherit':'hidden';if(on)e.style.transform='translate3d('+d*106*dir+'%,0,0)'})}};me.go(0);return me}
  var Q=[["표를 보여 달라고 한다", "Ask to see her ticket", "설", "Seol", "돌려줘야 하는데, 저를 못 알아봐요. 매일 처음 보는 사람처럼 인사해요.", "I have to return it, but he doesn’t recognize me. Every night he greets me as if we’ve never met.", "img/bg-empty-seat-platform.webp", "img/p-seol-give.webp", 88.0], ["탐정 도겸을 부른다", "Call Detective Dogyeom", "도겸", "Dogyeom", "이상하군. 분명히 알고 있었는데. 조금 전까지는.", "How odd. I’m sure I knew. Just a moment ago.", "img/bg-empty-seat-carriage.webp", "img/p-dogyeom-think.webp", 94.2], ["티키에게 간식을 주고 묻는다", "Give Tiki a snack and ask", "티키", "Tiki", "아, 하나 더. 너도 네 발밑은 세지 마라. 아직은.", "Oh, and another thing. Don’t count what’s at your own feet. Not yet.", "img/bg-empty-seat-hall.webp", "img/p-tiki.webp", 59.5], ["빈자리에 먼저 앉아 본다", "Sit in the empty seat yourself", "유리창", "The window", "한참 뒤에 아주 작은 글씨가 하나 떠올랐다. ‘눈.’", "After a long while, one very small word appeared. ‘Snow.’", "img/bg-empty-seat-seat.webp", "img/p-haru-sit.webp", 73.2], ["역장실 문을 두드린다", "Knock on the stationmaster’s door", "역장", "Stationmaster", "11시 47분. 이 시계는 십일 년째 이 시각이란다.", "11:47. This clock has said so for eleven years.", "img/bg-empty-seat-baggage.webp", "img/p-stationmaster-think.webp", 94.1]];
- var at=0,seen=false,mine=false,asks=$('asks'),play=$('play'),line=$('line');
- var cuts=Q.map(function(q){var d=document.createElement('div');d.className='cut';d.innerHTML='<div class="pic"><img src="'+q[6]+'" alt="" loading="lazy"></div><div class="who"><img src="'+q[7]+'" alt="" loading="lazy" style="height:'+q[8]+'%"></div>';play.insertBefore(d,play.lastElementChild);return d});
- var btns=Q.map(function(q,i){var b=document.createElement('button');b.type='button';b.onclick=function(){mine=true;line.setAttribute('aria-live','polite');go(i)};asks.append(b);return b});
- function text(){var q=Q[at];line.innerHTML='<b></b><span></span>';line.firstChild.textContent=T(q[2],q[3]);line.lastChild.textContent=T(q[4],q[5]);btns.forEach(function(b,i){b.textContent=T(Q[i][0],Q[i][1])})}
- function go(i){at=i;cuts.forEach(function(d,k){d.classList.toggle('on',k===i)});btns.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i))});line.style.opacity=0;setTimeout(function(){text();line.style.opacity=1},calm?0:300)}
- new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.4}).observe(play);
- if(!calm)setInterval(function(){if(seen&&!mine&&!document.hidden)go((at+1)%Q.length)},4600);
- document.documentElement.addEventListener('langchange',text);go(0);text();
+ var cuts=document.querySelector('.cuts');Q.forEach(function(q){var d=document.createElement('div');d.className='pane';d.innerHTML='<div class="pic"><img src="'+q[6]+'" alt="" loading="lazy"></div><div class="who" style="left:52%;bottom:13%;height:80%"><img src="'+q[7]+'" alt="" loading="lazy" style="height:'+q[8]+'%"></div>';cuts.append(d)});
+ var main=Track($('win')),shots=Track($('shots'),true),play=Track(cuts,true),album=Track($('album'),true),ASK=N-3,BOOK=N-2;
+ // 하루가 장면마다 하는 몸짓
+ var ACT=[['wave','idle','point'],['think','hush','idle'],['heart','pray'],['gasp','crossed','shy'],['think','point','crossed'],['salute','heart','pray'],['pray','cheer','gasp'],['gasp','point','cheer'],['think','crossed','idle'],['shy','heart','cheer'],['cheer','wave','salute']],REACT=['shy','salute','heart','cold','hush'],act=0,actAt=0;
+ function pose(n){actAt=0;if(girl)girl.set(n,calm)}
+ // 고르기와 앨범: 한 번 누르면 카드 안이 바뀌고, 누르기 전에는 저절로 넘어간다
+ var line=$('line'),asks=$('asks'),mine=false,hold=0;
+ var btns=Q.map(function(q,i){var b=document.createElement('button');b.type='button';b.onclick=function(){mine=true;line.setAttribute('aria-live','polite');ask(i)};asks.append(b);return b}),books=all('#books button');
+ function mark(list,i){list.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i))})}
+ function say(){var q=Q[play.at];line.innerHTML='<b></b><span></span>';line.firstChild.textContent=T(q[2],q[3]);line.lastChild.textContent=T(q[4],q[5])}
+ function near(t,i){var d=i-t.at;return t.s.to+(d>t.n/2?d-t.n:d<-t.n/2?d+t.n:d)}
+ function ask(i){play.go(near(play,i));mark(btns,i);say();if(cur===ASK)pose(REACT[i]);hold=0}
+ function book(i){album.go(near(album,i));mark(books,i);hold=0;if(cur===BOOK)fit()}
+ books.forEach(function(b,i){b.onclick=function(){mine=true;book(i)}});
+ // 자리 잡기: 글 아래에 단추, 남은 높이에 카드
+ var W,H,small,tw,scale=S(70,.6,1),drop=S(70,.6,0);
+ function fit(now){
+  W=innerWidth;H=innerHeight;small=W<=820;var rail=H*(small?.15:.19),top=T_[0].offsetTop,beam=H-rail,t=T_[cur],h=t.offsetHeight,c=small?Math.min(H*.5,W*.97):Math.min(beam-(H<560?66:88),680,W*.5),bh=buy.offsetHeight,s=1,off=false;
+  show.style.setProperty('--c',c+'px');
+  if(small){var room=beam-top-h-14-bh-16;off=cur===ASK||cur===BOOK||(cur&&cur<N-1&&room<H*.24);if(off)room+=bh+14;s=Math.max(.36,Math.min(1,room/c))}
+  else off=top+h+26+bh>beam-6;
+  buy.classList.toggle('off',off);scale.to=s;drop.to=top+h+(small||H<560?14:26);tw=train.offsetWidth;if(now||calm){scale.x=s;drop.x=drop.to;scale.v=drop.v=0}
+ }
+ // 기차: 장면이 바뀔 때마다 화면을 한 바퀴 내달려 다음 자리에 선다
+ var tr=S(24,.6),lap=0,sky=S(20,.8),drag=0,cardv=S(90,.35);
+ function rest(){return(.5+.44*cur/(N-1))*W}
+ function park(now){var L=W+tw+60;tr.to=lap*L+rest();if(now){tr.x=tr.to;tr.v=0}}
+ function go(i,snap){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur)return;var dir=i>cur?1:-1,old=T_[cur];
+  old.classList.remove('on');old.classList.toggle('up',dir>0);old.classList.add('gone');old.inert=true;setTimeout(function(){if(!old.classList.contains('on'))old.classList.remove('gone')},260);
+  var t=T_[i];t.style.transition='none';t.classList.toggle('up',dir<0);all(':scope>*',t).forEach(function(e){e.style.transition='none'});t.offsetWidth;all(':scope>*',t).forEach(function(e){e.style.transition=''});t.classList.remove('gone','up');t.classList.add('on');t.inert=false;
+  cur=i;main.go(i);lap+=dir;hold=0;mine=false;act=0;pose(ACT[i][0]);sign.textContent=i+1+' / '+N;stage.classList.toggle('first',!i);stage.classList.toggle('last',i===N-1);
+  all('button',$('dots')).forEach(function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});sky.to=i/(N-1);fit();park();
+ }
+ T_.forEach(function(t,i){t.inert=i>0;var b=document.createElement('button');b.type='button';b.innerHTML='<i></i>';if(!i)b.setAttribute('aria-current','step');b.onclick=function(){go(i)};$('dots').append(b)});
+ function names(){all('button',$('dots')).forEach(function(b,i){b.setAttribute('aria-label',i+1+' / '+N+' '+T_[i].firstElementChild.textContent)});$('next').setAttribute('aria-label',T_[1].firstElementChild.textContent)}
+ $('next').onclick=function(){go(cur+1)};
+ // 화면은 움직이지 않는다. 굴리거나 밀면 장면만 한 칸씩 넘어간다
+ var locked=0,last=0,lastD=0;
+ function turn(d){var n=cur+d;if(n<0||n>=N){cardv.v+=d*9;return}go(n)}
+ addEventListener('wheel',function(e){if(e.ctrlKey||$('soon').open)return;e.preventDefault();var t=performance.now(),d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX,a=Math.abs(d);if(e.deltaMode)a*=30;
+  var fresh=t-last>160||a>=40&&a>=lastD;last=t;lastD=a;if(a<4||t<locked||!fresh)return;/* 터치패드의 관성은 점점 줄어드니 세지 않는다 */locked=t+420;turn(d>0?1:-1)},{passive:false});
+ var y0=null,x0,moved;
+ stage.addEventListener('touchstart',function(e){if(e.touches.length===1){y0=e.touches[0].clientY;x0=e.touches[0].clientX;moved=0}},{passive:true});
+ stage.addEventListener('touchmove',function(e){if(y0===null)return;var dy=y0-e.touches[0].clientY,dx=(x0-e.touches[0].clientX)*(rtl()?-1:1);moved=Math.abs(dy)>Math.abs(dx)?dy:dx;drag=Math.max(-.3,Math.min(.3,moved/420));if(e.cancelable)e.preventDefault()},{passive:false});
+ function lift(){if(y0===null)return;y0=null;main.s.x+=drag;drag=0;if(Math.abs(moved)>36)turn(moved>0?1:-1)}
+ stage.addEventListener('touchend',lift);stage.addEventListener('touchcancel',lift);
+ addEventListener('keydown',function(e){if($('soon').open||/SELECT|INPUT/.test(e.target.tagName))return;var k=e.key,on=/BUTTON|A/.test(e.target.tagName);
+  if(k==='ArrowDown'||k==='PageDown'||k===(rtl()?'ArrowLeft':'ArrowRight')||k===' '&&!on&&!e.shiftKey)turn(1);else if(k==='ArrowUp'||k==='PageUp'||k===(rtl()?'ArrowRight':'ArrowLeft')||k===' '&&!on)turn(-1);else if(k==='Home')go(0);else if(k==='End')go(N-1);else return;e.preventDefault()});
+ addEventListener('pointermove',function(e){if(girl&&e.pointerType==='mouse'){var r=$('girl').getBoundingClientRect();girl.look((rtl()?-1:1)*Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/W*2)),Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.45)/H*2)))}});
+ // 눈
+ var c=$('snow'),g=c.getContext('2d'),fl=[];
+ function size(){c.width=c.clientWidth;c.height=c.clientHeight;fl=[];for(var i=0;i<Math.min(130,c.width/9);i++)fl.push([Math.random()*c.width,Math.random()*c.height,.8+Math.random()*2.4,Math.random()*6])}
+ function snow(t,dt){g.clearRect(0,0,c.width,c.height);g.fillStyle='#fff';var wind=tr.v*.05;fl.forEach(function(s){g.globalAlpha=.35+s[2]*.2;g.beginPath();g.arc(s[0],s[1],s[2],0,7);g.fill();s[1]+=s[2]*26*dt;s[0]+=(Math.sin(t+s[3])*20-wind*s[2])*dt;if(s[1]>c.height+4){s[1]=-4;s[0]=Math.random()*c.width}if(s[0]<-5)s[0]=c.width+4;if(s[0]>c.width+5)s[0]=-4})}
+ var skies=all('.sky'),before=performance.now();
+ function frame(now){
+  var dt=Math.min(.05,(now-before)/1000);before=now;requestAnimationFrame(frame);if(document.hidden)return;
+  hold+=dt;actAt+=dt;
+  if(!calm&&!$('soon').open){if(cur===0&&hold>3.4){hold=0;shots.go(shots.s.to+1)}if(!mine&&cur===ASK&&hold>4.6)ask((play.at+1)%Q.length);if(!mine&&cur===BOOK&&hold>4.2)book((album.at+1)%3);if(actAt>3.3&&!(cur===ASK)){act=(act+1)%ACT[cur].length;pose(ACT[cur][act])}}
+  main.draw(dt,drag);if(cur===0||main.s.x<1)shots.draw(dt);if(Math.abs(main.s.x-ASK)<1.1)play.draw(dt);if(Math.abs(main.s.x-BOOK)<1.1)album.draw(dt);
+  step(scale,dt);step(drop,dt);step(tr,dt);step(sky,dt);step(cardv,dt);
+  var v=main.s.v+(cur===ASK?play.s.v:cur===BOOK?album.s.v:cur?0:shots.s.v)*.35,q=Math.max(-1,Math.min(1,v/7));
+  show.style.transform='scale('+scale.x+')';card.style.transform='translate3d('+q*-14*(rtl()?-1:1)+'px,'+cardv.x*-26+'px,0) skewX('+q*3.4*(rtl()?-1:1)+'deg) scale('+(1+Math.abs(q)*.035)+','+(1-Math.abs(q)*.03)+')';
+  buy.style.transform='translate3d(0,'+drop.x+'px,0)';
+  var L=W+tw+60,x=((tr.x%L)+L)%L,f=Math.min(1,Math.abs(tr.v)/W/2.6);train.style.transform='translate3d('+(x-tw)+'px,'+(calm?0:Math.sin(now/90)*f*1.6)+'px,0) skewX('+(tr.v>0?-1:1)*f*9+'deg) scale('+(1+f*.1)+','+(1-f*.05)+')';
+  skies.forEach(function(s){s.style.transform='translate3d('+(8-sky.x*16)+'%,0,0)'});
+  if(!calm)snow(now/1400,dt);if(girl)girl.draw(calm?0:dt);
+ }
+ function relay(){fit(true);park(true);size();if(girl)girl.size()}
+ addEventListener('resize',relay);
+ document.documentElement.addEventListener('langchange',function(){btns.forEach(function(b,i){b.textContent=T(Q[i][0],Q[i][1])});say();names();fit(true);park(true)});
+ if(document.fonts)document.fonts.addEventListener('loadingdone',function(){fit(true);park(true)});
+ mark(btns,0);mark(books,0);btns.forEach(function(b,i){b.textContent=T(Q[i][0],Q[i][1])});say();names();relay();requestAnimationFrame(frame);
+ addEventListener('load',function(){relay();all('img[loading=lazy]').forEach(function(i){i.loading='eager'})});
+ import('./haru3d/haru3d.js').then(function(m){return m.haru($('haru'),'./haru3d/')}).then(function(h){girl=h;h.set(ACT[cur][0],true);h.size();h.draw(0);$('girl').classList.add('live')}).catch(function(e){console.warn('3D',e)}); // 3D를 못 쓰는 기기에는 그림이 남는다
+ window.inkrail={go:go,n:N};
 })();
 </script>
 </body>
